@@ -26,6 +26,8 @@ const DISCLAIMER = (
 const links = [
   { to: '/services', label: 'Services' },
   { to: '/contact', label: 'Contact us' },
+  { to: '/terms', label: 'Terms & Conditions' },
+  { to: '/privacy-policy', label: 'Privacy Policy' },
 ];
 
 const services = [

@@ -114,7 +114,7 @@ function EnquiryForm({ mode = 'visit', button, project = 'Srivari Meadows' }) {
       <label className="ct-consent">
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
         <span>
-          I agree to HomeConnectz contacting me by phone, WhatsApp, SMS and email to arrange my site visit and about this enquiry, and to my details being shared with the developer of the project I have enquired about. I understand this consent applies even if my number is registered on the DND / NCPR list. I have read the <Link to="/contact">Privacy Policy</Link>.
+          I agree to HomeConnectz contacting me by phone, WhatsApp, SMS and email to arrange my site visit and about this enquiry, and to my details being shared with the developer of the project I have enquired about. I understand this consent applies even if my number is registered on the DND / NCPR list. I have read the <Link to="/privacy-policy">Privacy Policy</Link>.
         </span>
       </label>
 

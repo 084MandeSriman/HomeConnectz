@@ -10,6 +10,8 @@ import Granite from './pages/services/Granite.jsx';
 import Residential from './pages/services/Residential.jsx';
 import Solar from './pages/services/Solar.jsx';
 import Contact from './pages/Contact.jsx';
+import Terms from './pages/Terms.jsx';
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 import SrivariMeadows from './pages/SrivariMeadows.jsx';
 import MeridianResidences from './pages/MeridianResidences.jsx';
 import PraneetaSingaporeTown from './pages/PraneetaSingaporeTown.jsx';
@@ -72,6 +74,8 @@ export default function App() {
           <Route path="/services/residential" element={<Residential />} />
           <Route path="/services/solar" element={<Solar />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -1,0 +1,46 @@
+.legal-page {
+  margin-inline: auto;
+}
+
+.legal-header h1,
+.legal-page section h2 {
+  color: var(--navy);
+}
+
+.legal-header p {
+  margin-top: 12px;
+  max-width: 65ch;
+}
+
+.legal-draft {
+  margin-block: clamp(24px, 5vw, 40px);
+  padding: 16px clamp(16px, 4vw, 24px);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--navy);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.legal-draft strong,
+.legal-page a {
+  color: var(--navy);
+}
+
+.legal-page section {
+  padding-block: clamp(20px, 4vw, 32px);
+  border-top: 1px solid var(--line);
+}
+
+.legal-page section h2 {
+  margin-bottom: 10px;
+}
+
+.legal-page p + p {
+  margin-top: 8px;
+}
+
+.legal-page a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
