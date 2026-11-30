@@ -26,8 +26,6 @@ const DISCLAIMER = (
 const links = [
   { to: '/services', label: 'Services' },
   { to: '/contact', label: 'Contact us' },
-  { to: '/terms', label: 'Terms & Conditions' },
-  { to: '/privacy-policy', label: 'Privacy Policy' },
 ];
 
 const services = [
@@ -108,7 +106,13 @@ export default function Footer() {
         </div>
       </div>
       <div className="container"><p className="disclaimer">{DISCLAIMER}</p></div>
-      <div className="container footer-bottom">&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</div>
+      <div className="container footer-bottom">
+        <div className="footer-copyright">&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</div>
+        <div className="footer-legal">
+          <span>Terms &amp; Conditions</span>
+          <span>Privacy Policy</span>
+        </div>
+      </div>
     </footer>
     </>
   );
@@ -130,6 +134,15 @@ const CSS = `
 .footer .socials a{display:grid;place-items:center;width:50px;height:50px;margin:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;color:#fff;transition:color .2s,border-color .2s}
 .footer .socials a:hover,.footer .socials a:focus-visible{color:var(--footer-accent);border-color:currentColor}
 .footer-bottom{margin-top:40px;padding:20px 0;border-top:1px solid rgba(255,255,255,.45);font-size:12px;font-weight:400;color:rgba(255,255,255,.9);text-align:center}
+.footer-bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 24px}
+.footer-copyright{grid-column:2}
+.footer-legal{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
+.footer .footer-legal span{margin:0;font:inherit}
+@media (max-width:900px){
+  .footer-bottom{grid-template-columns:1fr}
+  .footer-copyright{grid-column:1}
+  .footer-legal{justify-content:center}
+}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .trust>div{background:#fff;border-radius:20px;padding:26px 28px;box-shadow:var(--shadow);border-top:3px solid var(--accent)}
 .trust p{margin-top:6px}
