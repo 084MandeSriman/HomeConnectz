@@ -14,8 +14,8 @@ const SITE = {
   hours: '10 AM and 7 PM, all days',
   addressLines: ['8-3-231/W/40/202, Road No 2', 'Sri Krishna Nagar, Yousufguda', 'Hyderabad, Telangana 500045'],
   rera: 'TG-RERA Agent Regn. No. — applied for',
-  mapQuery: '8-3-231/W/40/202, Road No 2, Sri Krishna Nagar, Yousufguda, Hyderabad, Telangana 500045',
-  mapUrl: 'https://maps.app.goo.gl/u31XSXiqQZ14N9pF6?g_st=acin',
+  // Destination pin for Sri Nilayam Apartments from the existing Google Maps link.
+  mapCoordinates: '17.4312972,78.4239989',
 };
 
 const PROJECT_NAMES = ['Meridian Residences', 'Srivari Meadows'];
@@ -128,11 +128,11 @@ function EnquiryForm({ mode = 'visit', button, project = 'Srivari Meadows' }) {
 
 // ==========================================================================
 //  4. MAP VIEW
-//  Interactive Google Map. No API key needed. Change SITE.mapQuery to move the pin.
+//  Interactive Google Map and links share the same destination pin.
 // ==========================================================================
 
 function MapView() {
-  const q = encodeURIComponent(SITE.mapQuery);
+  const q = encodeURIComponent(SITE.mapCoordinates);
   return (
     <div className="ct-map">
       <iframe
@@ -147,7 +147,7 @@ function MapView() {
         <address>{SITE.addressLines.join(', ')}</address>
         <div className="ct-map-links">
           <a className="ct-link" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer">{Icon.nav} Get directions</a>
-          <a className="ct-link" href={SITE.mapUrl} target="_blank" rel="noreferrer">Open in Google Maps</a>
+          <a className="ct-link" href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noreferrer">Open in Google Maps</a>
         </div>
       </div>
     </div>
