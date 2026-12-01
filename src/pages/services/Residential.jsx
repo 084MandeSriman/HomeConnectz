@@ -220,54 +220,40 @@ function ServicePage({ service, data }) {
     <section className={`section container page-top svc ${service.id}-page`}>
       <style>{CSS}</style>
 
-      {/* Breadcrumb */}
-      <div className="sv-crumb">
-        <Link to="/">Home</Link>
-        <span>/</span>
-        <Link to="/services">Services</Link>
-        <span>/</span>
-        <b>{service.title}</b>
-      </div>
-
-      {/* Intro text, centred */}
-      <div className="sv-intro" id="sv-about">
-        <p className="sv-eyebrow">{service.tagline}</p>
-        <h1>
-          {hero.title[0]} <em>{hero.title[1]}</em>
-        </h1>
-        <p className="sv-lead">{hero.lead}</p>
-        <ul className="sv-badges">
-          {hero.badges.map((b, i) => (
-            <li key={b}>
-              <Ico name={i === 0 ? 'handshake' : 'tag'} size={18} />
-              {b}
-            </li>
-          ))}
-        </ul>
-        <div className="sv-actions">
-          <Link className="sv-btn" to="/contact">
-            {hero.cta} <Arrow />
-          </Link>
-          <Link className="sv-btn ghost" to="/projects">
-            View projects <Arrow diagonal />
-          </Link>
-        </div>
-      </div>
-
-      {/* Full-screen hero image */}
-      <header className="sv-hero">
-        <ServiceImage src={service.image} fallback={service.fallback} alt={hero.alt} eager />
-      </header>
-
-      {/* Facts */}
-      <div className="sv-facts">
-        {hero.facts.map(([big, small]) => (
-          <div key={small}>
-            <strong>{big}</strong>
-            <span>{small}</span>
+      <header className="sv-hero" id="sv-about" aria-labelledby="sv-hero-title">
+        <ServiceImage src={service.heroImage || service.image} fallback={service.fallback} alt="" eager />
+        <div className="sv-intro">
+          <p className="sv-eyebrow">{service.tagline}</p>
+          <h1 id="sv-hero-title">
+            {hero.title[0]} <em>{hero.title[1]}</em>
+          </h1>
+          <p className="sv-lead">{hero.lead}</p>
+          <ul className="sv-badges">
+            {hero.badges.map((b, i) => (
+              <li key={b}>
+                <Ico name={i === 0 ? 'handshake' : 'tag'} size={18} />
+                {b}
+              </li>
+            ))}
+          </ul>
+          <dl className="sv-facts" aria-label="Property buying support">
+            {hero.facts.map(([value, label]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd><strong>{value}</strong></dd>
+              </div>
+            ))}
+          </dl>
+          <div className="sv-actions">
+            <Link className="sv-btn ghost" to="/contact">
+              {hero.cta} <Arrow />
+            </Link>
+            <Link className="sv-btn ghost" to="/projects">
+              View projects <Arrow diagonal />
+            </Link>
           </div>
-        ))}
-      </div>
+        </div>
+      </header>
 
       <Nav items={nav} />
 
@@ -471,37 +457,37 @@ const CSS = `
 /* page-level: lets the hero run edge to edge without a sideways scrollbar */
 html,body{overflow-x:clip}
 
-/* breadcrumb */
-.svc .sv-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding-top:clamp(56px,4vw,68px);color:var(--mute);font-size:.9rem;position:relative;z-index:1}
-.svc .sv-crumb a,.svc .sv-crumb b{color:var(--ink);font-weight:600}
-
-/* intro: centred under the breadcrumb */
-.svc .sv-intro{display:flex;flex-direction:column;align-items:center;max-width:900px;margin:0 auto;padding:clamp(20px,4vw,44px) 0 clamp(30px,4vw,48px);text-align:center;scroll-margin-top:120px}
+/* Intro */
+.svc .sv-intro{display:flex;flex-direction:column;align-items:center;width:min(840px,100% - 36px);margin:0 auto;text-align:center}
 .svc .sv-intro>*{animation:sv-up 1s var(--ease) both}
 .svc .sv-intro>:nth-child(2){animation-delay:.08s}.svc .sv-intro>:nth-child(3){animation-delay:.16s}
 .svc .sv-intro>:nth-child(4){animation-delay:.26s}.svc .sv-intro>:nth-child(5){animation-delay:.36s}
 .svc .sv-intro .sv-eyebrow{margin-bottom:12px}
-.svc .sv-intro h1{margin-bottom:16px;font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;color:var(--ink)}
-.svc .sv-intro h1 em{font-style:italic}
+.svc .sv-intro h1{margin-bottom:16px;text-wrap:balance}
+.svc .sv-intro h1 em{color:inherit;font-style:italic}
 .svc .sv-lead{max-width:700px;font-size:clamp(1rem,1.5vw,1.18rem)}
 .svc .sv-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 0;padding:0;list-style:none}
-.svc .sv-badges li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font-size:.86rem;font-weight:600}
-.svc .sv-badges li svg{color:var(--acc)}
+.svc .sv-badges li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff70;border-radius:999px;background:#0f22386b;color:#fff;font-size:.86rem;font-weight:600}
+.svc .sv-badges li svg{color:#dfc5a3}
 .svc .sv-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
 .svc .sv-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid transparent;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#1b2b40;font-weight:700;font-size:.94rem;transition:transform .3s var(--ease),box-shadow .3s}
 .svc .sv-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.2)}
 .svc .sv-btn.ghost{border-color:var(--ink);background:transparent;color:var(--ink)}
 
 /* hero: full screen, edge to edge, one image */
-.svc .sv-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100vh;height:100svh;min-height:520px;overflow:hidden;background:rgba(33,69,111,.12)}
-.svc .sv-hero>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.svc .sv-hero{position:relative;isolation:isolate;display:grid;place-items:center;width:100vw;margin-left:calc(50% - 50vw);min-height:100svh;padding:calc(var(--nav-top) + var(--nav-h) + 32px) 0 48px;overflow:hidden;background:#0f2238}
+.svc .sv-hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover}
+.svc .sv-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 46%,rgba(11,25,44,.62),rgba(11,25,44,.22) 72%),linear-gradient(0deg,rgba(11,25,44,.2),transparent 65%)}
+.svc .sv-intro :is(h1,.sv-lead,.sv-eyebrow){color:#fff;text-shadow:0 2px 14px #0b192c}
+.svc .sv-hero .sv-btn.ghost{border-color:#ffffffa6;background:#0f22386b;color:#fff}
+.svc .sv-hero .sv-btn:focus-visible{outline-color:#fff}
 
 /* facts */
-.svc .sv-facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.svc .sv-facts>div{padding:26px 22px;border-left:1px solid var(--line)}
-.svc .sv-facts>div:first-child{border-left:0}
-.svc .sv-facts strong{display:block;font-family:var(--sans);font-size:clamp(1.5rem,2.8vw,2.3rem);font-weight:500;line-height:1.1;color:var(--ink)}
-.svc .sv-facts>div>span{display:block;margin-top:8px;color:var(--mute);font-size:.9rem}
+.svc .sv-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,14px);width:100%;margin-top:24px}
+.svc .sv-facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;padding:14px 8px;border:1px solid #ffffffad;border-radius:12px;background:#ffffffe6;backdrop-filter:blur(8px)}
+.svc .sv-facts dt{color:#425873;--type-body:.875rem}
+.svc .sv-facts dd{margin:0}
+.svc .sv-facts dd strong{display:block;color:var(--navy);font-size:clamp(1.125rem,2.3vw,1.75rem);font-weight:600;line-height:1.2;white-space:nowrap}
 
 /* nav */
 .svc .sv-nav{position:sticky;top:84px;z-index:20;display:flex;gap:30px;overflow:auto;margin-top:26px;padding:12px 4px;border-bottom:1px solid var(--line);scrollbar-width:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -599,10 +585,7 @@ html,body{overflow-x:clip}
 @media (max-width:960px){
   .svc .sv-row{grid-template-columns:1fr}
   .svc .sv-row.flip>:first-child{order:0}
-  .svc .sv-hero{height:auto;min-height:0;aspect-ratio:16/9;max-height:80vh;max-height:80svh}
   .svc .sv-facts{grid-template-columns:1fr 1fr}
-  .svc .sv-facts>div:nth-child(3){border-left:0}
-  .svc .sv-facts>div:nth-child(n+3){border-top:1px solid var(--line)}
   .svc .sv-benefits{grid-template-columns:1fr}
   .svc .sv-help{grid-template-columns:1fr 1fr}
   .svc .sv-help li:nth-child(odd){border-left:0;padding-left:0}
@@ -610,7 +593,6 @@ html,body{overflow-x:clip}
 }
 @media (max-width:640px){
   .svc .sv-nav{top:76px;gap:22px}
-  .svc .sv-hero{aspect-ratio:4/3}
   .svc .sv-intro{padding-left:6px;padding-right:6px}
   .svc .sv-intro h1{font-size:clamp(2.3rem,10.5vw,3.2rem)}
   .svc .sv-actions{width:100%}
@@ -632,9 +614,10 @@ html,body{overflow-x:clip}
 export const SERVICE = {
   id: 'residential',
   title: 'Residential and Commercial Sales',
-  tagline: 'Homes you can trust',
+ 
   icon: 'home',
   image: '/images/services/cards/residential-commercial.jpg',
+  heroImage: '/images/services/residential-hero.png',
   fallback: '/images/services/residential.svg',
   summary: 'Apartments, villas and plots from verified developers, with site visits, paperwork and loan support handled for you.',
   stat: ['0%', 'brokerage for buyers'],
@@ -655,16 +638,15 @@ export const SERVICE = {
 
 const RESIDENTIAL_DATA = {
   hero: {
-    title: ['Buy your home directly', 'from verified builders.'],
+    title: ['Buy your home directly', 'from verified developers.'],
     lead: SERVICE.summary,
     badges: ['No brokerage for buyers', 'Best-rate policy'],
     cta: 'Find my home',
-    alt: 'Modern residential villa with a swimming pool',
     facts: [
-      ['0%', 'Brokerage for buyers'],
+      ['Zero', 'Brokerage for buyers'],
+      ['Verified', 'projects'],
       ['Guided', 'Site visits'],
-      ['In-house', 'Home loan support'],
-      ['Verified', 'Projects and builders'],
+      ['Home-Loan', 'Support'],
     ],
   },
   help: {
@@ -793,7 +775,6 @@ const COMMERCIAL_DATA = {
     lead: COMMERCIAL_SERVICE.summary,
     badges: ['No brokerage for buyers', 'Best-rate policy'],
     cta: 'Find my space',
-    alt: 'Modern commercial building',
     facts: [
       ['0%', 'Brokerage for buyers'],
       ['Guided', 'Site visits'],

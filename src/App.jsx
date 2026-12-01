@@ -53,7 +53,7 @@ const NotFound = () => (
 export default function App() {
   const [loading, setLoading] = useState(true);
   const { pathname } = useLocation();
-  const serviceHero = /^\/services\/(granite|solar)\/?$/i.test(pathname);
+  const serviceHero = /^\/services\/(granite|residential|solar)\/?$/i.test(pathname);
   const padded = !(pathname === '/' || pathname.startsWith('/projects') || serviceHero);
   return (
     <>

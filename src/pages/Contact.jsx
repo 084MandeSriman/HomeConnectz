@@ -33,7 +33,6 @@ const Icon = {
   mail: (<svg {...svg} width="20" height="20"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>),
   nav: (<svg {...svg} width="16" height="16"><path d="M12 3l8 8-8 10-8-10 8-8z" /><circle cx="12" cy="11" r="2" /></svg>),
   arrow: (<svg {...svg} width="18" height="18" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>),
-  check: (<svg {...svg} width="28" height="28" strokeWidth="2.2"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>),
 };
 
 // ==========================================================================
@@ -48,7 +47,7 @@ function EnquiryForm({ mode = 'visit', button, project = 'Srivari Meadows' }) {
   const [f, setF] = useState(empty);
   const [touched, setTouched] = useState({});
   const [agree, setAgree] = useState(false);
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState('idle');
 
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const blur = (k) => () => setTouched({ ...touched, [k]: true });
@@ -61,22 +60,29 @@ function EnquiryForm({ mode = 'visit', button, project = 'Srivari Meadows' }) {
   const ready = agree && !errors.name && !errors.phone && !errors.email;
   const show = (k) => touched[k] && errors[k];
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (!ready) { setTouched({ name: true, phone: true, email: true }); return; }
-    // TODO: send `f` to your backend / EmailJS / Formspree here
-    setDone(true);
+    if (status === 'sending') return;
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/site-visit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: f.name, phone: f.phone, project: f.project, consent: agree }),
+      });
+      if (!response.ok || !(await response.json()).accepted) throw new Error('Enquiry not accepted');
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   };
 
-  const reset = () => { setF(empty); setTouched({}); setAgree(false); setDone(false); };
-
-  if (done) {
+  if (status === 'sent') {
     return (
-      <div className="ct-success" role="status">
-        <span className="ct-success-icon">{Icon.check}</span>
-        <h3>Thank you, we have your details</h3>
-        <p>We will call you shortly to fix a time for your site visit. Need us sooner? Message us on WhatsApp.</p>
-        <button type="button" className="ct-text-btn" onClick={reset}>Send another enquiry</button>
+      <div className="ct-form" role="status">
+        <h3>Thank you for your enquiry</h3>
+        <p>Your site visit request has been submitted.</p>
       </div>
     );
   }
@@ -118,9 +124,10 @@ function EnquiryForm({ mode = 'visit', button, project = 'Srivari Meadows' }) {
         </span>
       </label>
 
-      <button className="ct-btn" type="submit" disabled={!ready}>{button} {Icon.arrow}</button>
+      <button className="ct-btn" type="submit" disabled={!ready || status === 'sending'}>{status === 'sending' ? 'Submitting…' : button} {Icon.arrow}</button>
+      {status === 'error' && <p className="ct-err" role="alert">We couldn’t submit your enquiry. Please try again or call {SITE.phone}.</p>}
       <p className="ct-fine">
-        {agree ? 'You can withdraw consent at any time by replying STOP on WhatsApp.' : 'Tick the consent box to enable the button.'}
+        {agree ? 'Your enquiry will be sent to HomeConnectz via WhatsApp.' : 'Tick the consent box to enable Submit.'}
       </p>
     </form>
   );
@@ -194,7 +201,7 @@ export default function Contact() {
         <div className="ct-formcell">
           <h2>Book a site visit</h2>
           <p className="ct-sub">Leave your details and we will call you to fix a time that suits you.</p>
-          <EnquiryForm button="Book a site visit" />
+          <EnquiryForm button="Submit" />
           <p className="ct-rera">{SITE.rera}</p>
         </div>
       </div>
@@ -297,11 +304,6 @@ main.pad-nav:has(> .contact-page){
 .ct-rera{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--c-line);font-size:.84rem;color:var(--c-muted);text-align:center;overflow-wrap:anywhere}
 
 /* ---------- Success ---------- */
-.ct-success{display:grid;justify-items:center;text-align:center;gap:12px;padding:32px 8px}
-.ct-success h3{margin:0;font-size:1.4rem;color:var(--c-navy);font-weight:600}
-.ct-success p{margin:0;max-width:40ch;color:var(--c-muted);line-height:1.6}
-.ct-success-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e2f4e9;color:#1d8a4c}
-.ct-text-btn{background:none;border:0;color:var(--c-navy);font-weight:600;text-decoration:underline;cursor:pointer;padding:6px}
 
 /* ---------- Keyboard focus ---------- */
 .contact-page a:focus-visible,.contact-page button:focus-visible,.ct-consent input:focus-visible{outline:3px solid #2f64c9;outline-offset:3px;border-radius:10px}

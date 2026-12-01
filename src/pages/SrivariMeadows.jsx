@@ -903,28 +903,19 @@ function Developer() {
   return (
     <section className="sm-sec tone-neutral" id="developer">
       <div className="sm-row">
-        <Reveal>
-          <Image
-            src={VARA_PRASAD_LOGO}
-            fallback={IMG + 'logo-vp.png'}
-            alt="Vara Prasad Constructions"
-            className="sm-logo"
-            referrerPolicy="no-referrer"
-          />
-          <address>
-            401, Anushka Trendz, Road No. 14,
-            <br />
-            Banjara Hills, Hyderabad – 500 034
-            <br />
-            Phone: <a href="tel:04023736414">040 - 23736414</a>
-            <br />
-            <a href="mailto:varaprasadconstructions@gmail.com">varaprasadconstructions@gmail.com</a>
-            <br />
-            <a href="https://www.varaprasadconstructions.com" target="_blank" rel="noreferrer">
-              www.varaprasadconstructions.com
-            </a>
-          </address>
-          <Image src={IMG + 'logo-srivari.png'} alt="Srivari Meadows, luxury villas at Mokila" className="sm-logo brand" />
+        <Reveal className="sm-brand-pair">
+          <div>
+            <Image
+              src={VARA_PRASAD_LOGO}
+              fallback={IMG + 'logo-vp.png'}
+              alt="Vara Prasad Constructions"
+              className="sm-logo"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+          <div>
+            <Image src={IMG + 'logo-srivari.png'} alt="Srivari Meadows, luxury villas at Mokila" className="sm-logo" />
+          </div>
         </Reveal>
         <Reveal delay={140}>
           <p className="sm-eyebrow">The team behind it</p>
@@ -1275,10 +1266,10 @@ html,body{overflow-x:clip}
 .srivari #developer{gap:18px;padding-block:clamp(28px,4vw,48px)}
 .srivari #developer .sm-row{gap:clamp(20px,4vw,44px);align-items:start}
 .srivari .sm-logo{max-width:230px;height:auto;mix-blend-mode:multiply}
-.srivari #developer .sm-row>div:first-child>.sm-logo{max-width:190px}
-.srivari #developer .sm-row>div:first-child>.sm-logo.brand{margin-top:12px;max-width:160px}
-.srivari address{margin-top:10px;color:var(--mute);font-style:normal;overflow-wrap:anywhere}
-.srivari address a{color:var(--ink);font-weight:600}
+.srivari .sm-brand-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:center;width:100%;max-width:500px;margin-inline:auto}
+.srivari .sm-brand-pair>div{display:grid;place-items:center;padding:12px clamp(10px,2vw,24px)}
+.srivari .sm-brand-pair>div+div{border-inline-start:1px solid var(--line)}
+.srivari .sm-brand-pair img{width:100%;max-width:190px;height:clamp(72px,10vw,120px);object-fit:contain}
 .srivari .sm-team{display:grid;gap:0;margin-top:12px;border-top:1px solid var(--line)}
 .srivari .sm-team>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .srivari .sm-team span{color:var(--acc);font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
