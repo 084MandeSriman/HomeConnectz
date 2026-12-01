@@ -173,28 +173,6 @@ function Head({ eyebrow, title, children }) {
   );
 }
 
-function Nav({ items }) {
-  const [active, setActive] = useState(items[0][0]);
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined;
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-35% 0px -55% 0px' });
-    items.forEach(([id]) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, [items]);
-  return (
-    <nav className="sv-nav" aria-label="Page sections">
-      {items.map(([id, label]) => (
-        <a key={id} href={`#${id}`} className={active === id ? 'on' : ''}>
-          {label}
-        </a>
-      ))}
-    </nav>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /*  Page template                                                      */
 /* ------------------------------------------------------------------ */
@@ -205,16 +183,6 @@ function ServicePage({ service, data }) {
   const open = useCallback((items, index) => setLb({ items, index }), []);
   const close = useCallback(() => setLb(null), []);
   const setIndex = useCallback((index) => setLb((st) => (st ? { ...st, index } : st)), []);
-
-  const nav = [
-    ['sv-about', 'Overview'],
-    ['sv-help', 'How we help'],
-    ['sv-benefits', benefits.nav],
-    ['sv-process', 'Our process'],
-    ['sv-why', 'Why us'],
-    ['sv-explore', 'Explore'],
-    ['sv-faq', 'FAQs'],
-  ];
 
   return (
     <section className={`section container page-top svc ${service.id}-page`}>
@@ -248,14 +216,12 @@ function ServicePage({ service, data }) {
             <Link className="sv-btn ghost" to="/contact">
               {hero.cta} <Arrow />
             </Link>
-            <Link className="sv-btn ghost" to="/projects">
+            <Link className="sv-btn ghost" to="/projects?status=upcoming">
               View projects <Arrow diagonal />
             </Link>
           </div>
         </div>
       </header>
-
-      <Nav items={nav} />
 
       {/* How we help */}
       <section className="sv-sec" id="sv-help">
@@ -489,14 +455,6 @@ html,body{overflow-x:clip}
 .svc .sv-facts dd{margin:0}
 .svc .sv-facts dd strong{display:block;color:var(--navy);font-size:clamp(1.125rem,2.3vw,1.75rem);font-weight:600;line-height:1.2;white-space:nowrap}
 
-/* nav */
-.svc .sv-nav{position:sticky;top:84px;z-index:20;display:flex;gap:30px;overflow:auto;margin-top:26px;padding:12px 4px;border-bottom:1px solid var(--line);scrollbar-width:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.svc .sv-nav::-webkit-scrollbar{display:none}
-.svc .sv-nav a{position:relative;flex:none;padding:4px 0;color:var(--mute);font-size:.92rem;font-weight:500}
-.svc .sv-nav a::after{content:'';position:absolute;left:0;right:0;bottom:-13px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .35s var(--ease)}
-.svc .sv-nav a.on{color:var(--ink);font-weight:700}
-.svc .sv-nav a.on::after{transform:scaleX(1)}
-
 /* how we help: four columns with light lines */
 .svc .sv-help{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .svc .sv-help li{padding:30px 26px 32px;border-left:1px solid var(--line)}
@@ -592,7 +550,6 @@ html,body{overflow-x:clip}
   .svc .sv-help li:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
-  .svc .sv-nav{top:76px;gap:22px}
   .svc .sv-intro{padding-left:6px;padding-right:6px}
   .svc .sv-intro h1{font-size:clamp(2.3rem,10.5vw,3.2rem)}
   .svc .sv-actions{width:100%}
@@ -611,15 +568,18 @@ html,body{overflow-x:clip}
 `;
 
 /* ================= RESIDENTIAL ================= */
+const propertySummary = 'Apartments, villas, commercial, office spaces and plots from verified developers,';
+const buyerSupport = 'with site visits, paperwork and loan support handled for you.';
+
 export const SERVICE = {
   id: 'residential',
   title: 'Residential and Commercial Sales',
  
   icon: 'home',
-  image: '/images/services/cards/residential-commercial.jpg',
+  image: '/images/services/cards/residential-sales-card.png',
   heroImage: '/images/services/residential-hero.png',
+  summary: `${propertySummary} ${buyerSupport}`,
   fallback: '/images/services/residential.svg',
-  summary: 'Apartments, villas and plots from verified developers, with site visits, paperwork and loan support handled for you.',
   stat: ['0%', 'brokerage for buyers'],
   points: ['Verified projects and builders', 'Guided site visits', 'Loan and registration help'],
   options: [
@@ -639,7 +599,13 @@ export const SERVICE = {
 const RESIDENTIAL_DATA = {
   hero: {
     title: ['Buy your home directly', 'from verified developers.'],
-    lead: SERVICE.summary,
+    lead: (
+      <>
+        {propertySummary}
+        <br />
+        {buyerSupport}
+      </>
+    ),
     badges: ['No brokerage for buyers', 'Best-rate policy'],
     cta: 'Find my home',
     facts: [
@@ -661,7 +627,6 @@ const RESIDENTIAL_DATA = {
     ],
   },
   benefits: {
-    nav: 'What you get',
     eyebrow: 'What you get with us',
     title: <>Everything a home buyer needs, <em>in one place.</em></>,
     intro: 'From the first shortlist to the day you collect your keys, we look after the details so you can focus on choosing the right home.',
@@ -794,7 +759,6 @@ const COMMERCIAL_DATA = {
     ],
   },
   benefits: {
-    nav: 'What you get',
     eyebrow: 'What you get with us',
     title: <>Everything a business buyer needs, <em>in one place.</em></>,
     intro: 'From the first requirement to the day you take possession, we handle the research and paperwork so you can focus on your business.',

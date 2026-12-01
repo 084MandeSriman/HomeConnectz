@@ -385,4 +385,4 @@ export const services = [residential, granite, solar].map((service) => ({
 
 
 export const CITIES = ['Hyderabad'];
-export const TYPES = [['all', 'All Projects'], ['apartments', 'Apartments'], ['villas', 'Villas'], ['plots', 'Plots'], ['commercial', 'Commercial']];
+export const TYPES = [['all', 'All Projects'], ['apartments', 'Apartments'], ['villas', 'Villas'], ['commercial', 'Commercial'], ['office-spaces', 'Office Spaces'], ['plots', 'Plots']];

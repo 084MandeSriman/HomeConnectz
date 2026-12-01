@@ -23,7 +23,7 @@ export const SERVICE = {
   title: 'Solar',
   tagline: 'Power that pays back',
   icon: 'sun',
-  image: '/images/services/cards/solar.jpg',
+  image: IMG + 'hero.jpg',
   fallback: '/images/services/solar.svg',
   summary:
     'Design, engineering, installation and maintenance of grid-connected and off-grid solar PV systems, from Hyderabad rooftops to utility-scale plants across India.',
@@ -657,7 +657,7 @@ export default function Solar() {
       <style>{CSS}</style>
 
       <header className="hero">
-        <ServiceImage src={IMG + 'hero.jpg'} fallback={[STOCK.field, SERVICE.image, IMG + 'about.jpg', SERVICE.fallback]} alt="Solar panels at sunset" eager />
+        <ServiceImage src={SERVICE.image} fallback={[STOCK.field, '/images/services/cards/solar.jpg', IMG + 'about.jpg', SERVICE.fallback]} alt="Solar panels at sunset" eager />
         <div className="intro">
           <h1>Solar panels</h1>
           <p className="lede">{SERVICE.summary}</p>

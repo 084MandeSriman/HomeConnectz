@@ -22,10 +22,10 @@ export const SERVICE = {
   title: 'Granite',
   tagline: 'Surfaces that last',
   icon: 'layers',
-  image: '/images/services/cards/granite.jpg',
+  image: BASES[0] + 'hero.jpg',
   fallback: '/images/services/granite.svg',
   summary:
-    'Premium Black Pearl and Steel Grey granite slabs, supplied in bulk with transport, loading and mining charges already included in the rate.',
+    'Granite is a durable natural stone available in a range of colors and textures. Each slab has its own distinctive grain and pattern.',
   stat: ['2', 'granite varieties'],
   points: ['Wide range of grades', 'Transport and loading included', 'Bulk supply from 5,000 sft'],
   options: [],
@@ -182,7 +182,7 @@ function Lightbox({ item, onClose }) {
 function Hero() {
   return (
     <header className="gr-hero">
-      <Image src={BASES[0] + 'hero.jpg'} alt="" className="gr-hero-img" eager />
+      <Image src={SERVICE.image} alt="" className="gr-hero-img" eager />
       <div className="gr-hero-in">
         <h1>Granites</h1>
         <p className="gr-lede">{INTRO}</p>

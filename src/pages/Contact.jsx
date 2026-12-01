@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { projects } from './home/homeData.js';
 
 // ==========================================================================
 //  1. DATA
@@ -18,7 +19,11 @@ const SITE = {
   mapCoordinates: '17.4312972,78.4239989',
 };
 
-const PROJECT_NAMES = ['Meridian Residences', 'Srivari Meadows'];
+const PROJECT_NAMES = projects.map(({ name }) => name).sort((a, b) => a.localeCompare(b));
+
+function whatsappUrl(message) {
+  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+}
 
 // ==========================================================================
 //  2. ICONS
@@ -71,6 +76,16 @@ function EnquiryForm({ mode = 'visit', button, project = 'Srivari Meadows' }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: f.name, phone: f.phone, project: f.project, consent: agree }),
       });
+      if (response.status === 503) {
+        setStatus('whatsapp');
+        window.location.assign(whatsappUrl([
+          'HomeConnectz site visit enquiry',
+          `Name: ${f.name.trim()}`,
+          `Phone: ${f.phone.trim()}`,
+          `Project: ${f.project}`,
+        ].join('\n')));
+        return;
+      }
       if (!response.ok || !(await response.json()).accepted) throw new Error('Enquiry not accepted');
       setStatus('sent');
     } catch {
@@ -81,8 +96,8 @@ function EnquiryForm({ mode = 'visit', button, project = 'Srivari Meadows' }) {
   if (status === 'sent') {
     return (
       <div className="ct-form" role="status">
-        <h3>Thank you for your enquiry</h3>
-        <p>Your site visit request has been submitted.</p>
+        <h3>Thank you for submitting!</h3>
+        <p>We’ll contact you to arrange your site visit.</p>
       </div>
     );
   }
@@ -126,9 +141,8 @@ function EnquiryForm({ mode = 'visit', button, project = 'Srivari Meadows' }) {
 
       <button className="ct-btn" type="submit" disabled={!ready || status === 'sending'}>{status === 'sending' ? 'Submitting…' : button} {Icon.arrow}</button>
       {status === 'error' && <p className="ct-err" role="alert">We couldn’t submit your enquiry. Please try again or call {SITE.phone}.</p>}
-      <p className="ct-fine">
-        {agree ? 'Your enquiry will be sent to HomeConnectz via WhatsApp.' : 'Tick the consent box to enable Submit.'}
-      </p>
+      {status === 'whatsapp' && <p className="ct-fine" role="status">Tap Send in WhatsApp to share your enquiry.</p>}
+      {!agree && status === 'idle' && <p className="ct-fine">Tick the consent box to enable Submit.</p>}
     </form>
   );
 }
@@ -184,7 +198,7 @@ export default function Contact() {
           </li>
           <li>
             <span className="ct-ico ct-ico-wa">{Icon.whatsapp}</span>
-            <div><span className="ct-label">WhatsApp</span><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer">Message us now</a></div>
+            <div><span className="ct-label">WhatsApp</span><a href={whatsappUrl('Hi HomeConnectz, I’d like to enquire about booking a site visit.')} target="_blank" rel="noreferrer">Message us now</a></div>
           </li>
           <li>
             <span className="ct-ico">{Icon.mail}</span>
