@@ -78,7 +78,7 @@ const SECTIONS = [
 const HIGHLIGHTS = [
   { to: 117, title: 'villas', text: 'In a gated community' },
   { to: 14, title: 'acres', text: 'With landscaped grounds' },
-  { text0: '4 BHK', title: '+ maid’s room', text: 'G+2 villas with a 5-passenger glass-door lift' },
+  { text0: '4 BHK', title: '+ Home theatre + Maid room', text: 'G+2 villa' },
   { text0: '300 & 350', title: 'sq.yds', text: 'East- and West-facing villa plots, 100% Vaastu compliant' },
 ];
 
@@ -475,10 +475,11 @@ function Hero() {
       ))}
 
       <div className="sm-hero-in">
-        <span className="sm-status">
-          <i />
-          {PROJECT.status}
-        </span>
+        <div className="sm-status-row">
+          <span className="sm-status">{PROJECT.status}</span>
+          <span className="sm-status">OC Received</span>
+          <span className="sm-status">No GST</span>
+        </div>
         <p className="sm-eyebrow">Luxury villas · Mokila, Hyderabad</p>
         <h1>
           Srivari <em>Meadows</em>
@@ -500,7 +501,7 @@ function Hero() {
           </div>
           <div>
             <strong>4 BHK</strong>
-            <span>G+2 with lift</span>
+            <span>G+2 </span>
           </div>
           <div>
             <strong>{PROJECT.price}</strong>
@@ -1043,8 +1044,8 @@ html,body{overflow-x:clip}
 .srivari .sm-hero-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
 .srivari .sm-hero-img.on{opacity:1;animation:sm-ken 24s ease-in-out infinite alternate}
 .srivari .sm-hero-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--nav-top) + var(--nav-h) + 24px) 20px 68px;text-align:center;color:#fff}
-.srivari .sm-hero .sm-status{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.82rem;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.srivari .sm-hero .sm-status i{width:8px;height:8px;border-radius:50%;background:#2fb36b;animation:sm-pulse 2s ease-in-out infinite}
+.srivari .sm-status-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
+.srivari .sm-hero .sm-status{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.82rem;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .srivari .sm-hero .sm-eyebrow{margin-bottom:12px;color:#dcebf8}
 .srivari .sm-hero h1{margin-bottom:16px;color:#fff;font-size:clamp(3rem,7.4vw,6rem);line-height:1.02;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .srivari .sm-hero h1 em{font-style:italic;color:#bcd7ee}
@@ -1279,7 +1280,6 @@ html,body{overflow-x:clip}
 .srivari .sm-legal{margin:0;padding-top:12px;border-top:1px solid var(--line)}
 
 @keyframes sm-ken{from{transform:scale(1)}to{transform:scale(1.09)}}
-@keyframes sm-pulse{0%,100%{box-shadow:0 0 0 0 rgba(88,214,141,.6)}50%{box-shadow:0 0 0 7px rgba(88,214,141,0)}}
 @keyframes sm-pop{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
 
 /* tablet */

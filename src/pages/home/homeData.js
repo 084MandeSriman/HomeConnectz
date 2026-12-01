@@ -45,7 +45,7 @@ export const projects = [
     summary: 'A boutique community of 78 villas in Kondakal, Mokila. Configurations, pricing and launch dates will be shared with the interest list first.',
     details: [
       ['Configuration', '351, 450 & 531 sq yd\nBUA 5,400–7,800 sq ft'],
-      ['Project Highlights', '13+ acres · 78 villas\nEast- and west-facing villas'],
+      ['Project Highlights', '13+ acres · 78 villas\nEast- and west-facing'],
       ['Stage', 'Under approval'],
     ],
     img: '/images/the-laurels.png',
@@ -58,10 +58,10 @@ export const projects = [
     status: 'upcoming',
     tag: 'Upcoming',
     meta: ['Mansanpalle, Hyderabad'],
-    summary: 'A premium 4 BHK villa community by Cadence Realty in Mansanpalle, with 220+ villas across 45+ acres.',
+    summary: 'A premium 4 BHK villa community by Cadence Realty in Mansanpalle. Configurations, pricing and launch dates will be shared with the interest list first.',
     details: [
       ['Configuration', '300 & 400 sq yd\nBUA 3,591 - 5,108 sq ft'],
-      ['Project Highlights', '45+ acres · 220+ villas\nEast- and west-facing villas'],
+      ['Project Highlights', '45+ acres · 220+ villas\nEast- and west-facing'],
       ['Stage', 'Under approval'],
     ],
     img: '/images/prana.png',
@@ -76,9 +76,10 @@ export const projects = [
     "tag": "Ongoing",
     "name": "Praneeta Singapore Town Phase-II",
     "details": [
-      ["Configuration", "4 BHK villas · G+2\n150 sq yd plans: 2,290 sq ft (East) / 2,323 sq ft (West)"],
-      ["Project Highlights", "2 acres 10 guntas · 35 villas\nPlot options: 150–190 sq yd"],
-      ["Stage", "Ongoing"]
+      ["Configuration", "4 BHK villas, G+2\nBUA 2,290–2,323 sq ft"],
+      ["Project Highlights", "2 acres · 35 villas"],
+      ["Layout", "150–190 sq yd\nEast- and west-facing"],
+      ["Status", "Ongoing"]
     ],
     "rera": "P02400009800",
     "meta": [
@@ -86,7 +87,7 @@ export const projects = [
       "35 premium 4 BHK G+2 villas",
       "150 sq yd plans: 2,290 sq ft east / 2,323 sq ft west"
     ],
-    "summary": "A gated Shankarpally community of 35 G+2, 4 BHK villas, with plot options from 150 to 190 sq yd.",
+    "summary": "A gated community of 35 spacious four-bedroom villas set across 2 acres at Shankarpally — G+2 villas. planned around a well-equipped clubhouse of 22,000 sq.ft, infinity pool and landscaped walking trails, designed for elevated community living.",
     "price": "From ₹1.6 Cr",
     "priceNote": "₹6,999 per sq ft",
     "img": "/images/praneeta/villa-main.jpg"
@@ -106,10 +107,10 @@ export const projects = [
     ],
     "details": [
       ["Configuration", "1,900–2,750 sq ft"],
-      ["Project Highlights", "1 Acre · 88 Apartments\nEast- and west-facing apartments"],
+      ["Project Highlights", "1 Acre · 88 Apartments\nEast- and west-facing"],
       ["Stage", "Under approval"]
     ],
-    "summary": "Upcoming G+11 apartments with a clubhouse, high-speed lifts and landscaped gardens in Kondakal, Mokila.",
+    "summary": "Upcoming G+11 apartments by Praneeta Developers in Kondakal, Mokila. Configurations, pricing and launch dates will be shared with the interest list first.",
     "price": "Price on request",
     "priceNote": "Ask for launch details",
     "img": "/images/sapphire-residences.png"
@@ -242,9 +243,9 @@ export const projects = [
     "name": "Srivari Meadows",
     "details": [
       ["Configuration", "4 BHK villas, G+2\nBUA 4,254–4,800 sq ft"],
-      ["Project Highlights", "14 acres · 117 villas"],
-      ["Layout", "300 & 350 sq yd plots\nEast- and west-facing villas"],
-      ["Status", "Ready to move"]
+      ["Project Highlights", "14 acres · 117 villas\n22,000 sq.ft Clubhouse"],
+      ["Layout", "300 & 350 sq yd\nEast- and west-facing"],
+      ["Status", "Ready to move in"]
     ],
     "rera": "P02400004825",
     "meta": [
@@ -252,7 +253,7 @@ export const projects = [
       "4 BHK villas, G+2",
       "4,254–4,800 sq ft"
     ],
-    "summary": "A gated community by Vara Prasad Constructions with a lift, home theatre and terrace garden in each villa. The community is 100% Vaastu compliant.",
+    "summary": "A gated community of 117 spacious four-bedroom villas set across 14 acres at Mokila — G+2 homes planned around a well-equipped clubhouse of 22,000 sq.ft, infinity pool and landscaped walking trails, designed for elevated community living.",
     "price": "₹5.75 Cr onwards",
     "priceNote": "Builder price, zero brokerage",
     "img": "/images/srivari-home-project.png"

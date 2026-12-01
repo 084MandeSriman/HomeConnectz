@@ -1,15 +1,16 @@
 import { useState } from 'react';
 
 export const VARA_PRASAD_LOGO = 'https://varaprasadconstructions.com/assets/vp-b-cons-images.png';
+export const PRANEETA_LOGO = 'https://www.praneeta.dev/logo.png';
 
 const collaborators = [
-  { id: 'praneeta', name: 'Praneeta', src: 'https://www.praneeta.dev/logo.png' },
+  { id: 'praneeta', name: 'Praneeta', src: PRANEETA_LOGO },
   { id: 'vara-prasad', name: 'Vara Prasad Constructions', src: VARA_PRASAD_LOGO },
   { id: 'cadence', name: 'Cadence Realty', src: 'https://www.cadencerealty.in/images/cadence.svg' },
 ];
 
 /* If a logo can't be loaded, its name is shown instead of a blank space. */
-function Logo({ collaborator }) {
+export function Logo({ collaborator }) {
   const [failed, setFailed] = useState(false);
   return (
     <div className="co-logo" aria-label={collaborator.name}>

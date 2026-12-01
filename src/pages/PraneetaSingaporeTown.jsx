@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import { Logo, PRANEETA_LOGO } from '../components/Collaborations.jsx';
 
 /* ------------------------------------------------------------------ */
 /*  Images live in  public/images/praneeta/  (copy the whole folder)   */
 /*  East plans: plan-ground.jpg  plan-first.jpg  plan-terrace.jpg      */
-/*  West plans: plan-west-ground.jpg  plan-west-first.jpg  plan-west-terrace.jpg */
+/*  West plans: plan-west-ground.png  plan-west-first.png  plan-west-terrace.png */
 /* ------------------------------------------------------------------ */
 const BASES = ['/images/praneeta/', '/images/', '/praneeta/', '/'];
 const IMG = BASES[0];
@@ -15,9 +16,6 @@ const PROJECT = {
   status: 'Ongoing project',
   location: 'Shankarpally, Hyderabad',
   developer: 'Praneeta Developers',
-  partner: 'Tricore Projects Pvt Ltd',
-  address: '#B-506, The Platina Building, Jayabheri Enclave, Beside Radisson Hotel, Gachibowli, Hyderabad, Telangana – 500032',
-  phones: [['+91 97016 97333', '+919701697333'], ['+91 97016 98333', '+919701698333']],
   rate: '₹6,999',
   from: '₹1.6 Cr',
   hmda: '002446/HMDA/00732/SWFL/SKP2/2025',
@@ -25,40 +23,33 @@ const PROJECT = {
   rera: 'P02400009800',
 };
 
-const HERO_SLIDES = [
-  { src: IMG + 'villa-main.jpg', alt: 'Praneeta Singapore Town Phase-II villa elevation' },
-  { src: IMG + 'villa-evening.jpg', alt: 'Villa exterior at dusk' },
-];
-
 const SECTIONS = [
   ['overview', 'Overview'],
   ['highlights', 'Highlights'],
+  ['features', 'Features'],
+  ['layout', 'Master plan'],
   ['plans', 'Floor plans'],
   ['gallery', 'Gallery'],
   ['amenities', 'Amenities'],
-  ['layout', 'Layout'],
   ['location', 'Location'],
   ['specs', 'Specifications'],
-  ['contact', 'Contact'],
 ];
 
 const HIGHLIGHTS = [
-  { to: 35, title: 'villas', text: 'Premium luxury villas' },
-  { text0: '2 ac 10 gt', title: 'gated community', text: 'Spread across 2 acres 10 guntas' },
-  { text0: 'G+2', title: '4 BHK', text: 'Standard layouts on 150 sq yd plots' },
-  { text0: '₹6,999', title: 'per sq ft', text: `Villas from ${'₹1.6 Cr'}*` },
+  { to: 35, title: 'villas', text: 'In a gated community' },
+  { to: 2, title: 'acres', text: 'With landscaped grounds' },
+  { text0: '4 BHK', text: 'G+2 villa' },
+  { text0: '150–190', title: 'sq.yds', text: 'East- and West-facing villa plots, 100% Vaastu compliant' },
 ];
 
 const GLANCE = [
-  ['Villas', '35 premium 4 BHK villas, G+2'],
-  ['Project area', '2 acres 10 guntas'],
-  ['Plot size', '150 sq yds (up to 190)'],
-  ['Built-up area', '2,290 sq ft east · 2,323 sq ft west'],
-  ['Price', '₹6,999 per sq ft'],
-  ['Starting price', `From ${PROJECT.from}*`],
+  ['Plot size', '150–190 sq yds'],
+  ['Built-up area', '2,290 - 2,323 sq ft'],
+  ['Facing', 'East and West'],
+  ['Vaastu', '100% compliant'],
+  ['TG-RERA', PROJECT.rera],
+  ['HMDA layout permit', PROJECT.hmda],
   ['Developer', PROJECT.developer],
-  ['In association with', PROJECT.partner],
-  ['TS RERA', PROJECT.rera],
 ];
 
 const NEARBY = [
@@ -72,12 +63,11 @@ const NEARBY = [
   ['10+ international schools', 'Surrounding'],
 ];
 
-const WHY = ['Fast-developing premium zone', 'Excellent connectivity to IT corridors', 'Peaceful environment with rapid urban growth', 'Perfect for investment and luxury living'];
 
 const GALLERY = [
   { src: IMG + 'villa-main.jpg', alt: 'Villa elevation' },
   { src: IMG + 'villa-evening.jpg', alt: 'Villa exterior at dusk' },
-  { src: IMG + 'villa-day.jpg', alt: 'Villa exterior in daylight' },
+  { src: IMG + 'gallery-interior.png', alt: 'Praneeta villa living room with yellow sofas and staircase' },
 ];
 
 const PLANS = {
@@ -94,21 +84,29 @@ const PLANS = {
     label: 'West facing',
     total: '2,323 sq ft',
     floors: [
-      { id: 'ground', label: 'Ground floor', image: 'plan-west-ground.jpg', area: '898' },
-      { id: 'first', label: 'First floor', image: 'plan-west-first.jpg', area: '860' },
-      { id: 'terrace', label: 'Terrace floor', image: 'plan-west-terrace.jpg', area: '565' },
+      { id: 'ground', label: 'Ground floor', image: 'plan-west-ground.png', area: '898' },
+      { id: 'first', label: 'First floor', image: 'plan-west-first.png', area: '860' },
+      { id: 'terrace', label: 'Terrace floor', image: 'plan-west-terrace.png', area: '565' },
     ],
   },
 };
 
 const AMENITIES = [
-  { image: 'amenity-gym.jpg', title: 'Gym' },
-  { image: 'amenity-play.jpg', title: 'Kid’s play area' },
-  { image: 'amenity-yoga.jpg', title: 'Yoga / meditation area' },
-  { image: 'amenity-hall.jpg', title: 'Banquet / multi-purpose hall' },
+  { image: 'amenity-hall.jpg', title: 'Banquet & Multi-Purpose Hall', description: 'A multi-purpose hall for celebrations, events and community gatherings.' },
+  { image: 'amenity-gym.jpg', title: 'Fitness & Wellness Center', description: 'Modern fitness equipment and spacious workout areas for residents.' },
+  { image: 'amenity-play.jpg', title: 'Kids Play Area', description: 'Play equipment and open space for children’s activities.' },
+  { image: 'amenity-yoga.jpg', title: 'Yoga & Meditation Zone', description: 'A dedicated space to practise yoga, meditate and unwind.' },
 ];
 
-const LAYOUT_POINTS = ['35 villa plots, numbered', 'Plot sizes from 150 to 190 sq yds', '33 ft and 30 ft internal roads', 'Social infrastructure and parks within the community'];
+const VILLA_FEATURES = [
+  'Elegant villa design',
+  'Smart space planning',
+  'Spacious living and dining areas',
+  'Modern, functional kitchen',
+  'Four spacious bedrooms',
+  'Multiple bathrooms',
+  'Large open terrace for entertaining and relaxing',
+];
 
 const SPECS = [
   { title: 'Structure', items: [['Super structure', 'R.C.C. framed super structure.'], ['Walls', '9" red bricks for external walls and 4" bricks for internal walls.']] },
@@ -332,17 +330,9 @@ function Ticks({ items, cols }) {
 /*  Sections                                                           */
 /* ------------------------------------------------------------------ */
 function Hero() {
-  const [slide, setSlide] = useState(0);
-  useEffect(() => {
-    if (reduced()) return undefined;
-    const id = setInterval(() => setSlide((s) => (s + 1) % HERO_SLIDES.length), 6500);
-    return () => clearInterval(id);
-  }, []);
   return (
     <header className="pr-hero">
-      {HERO_SLIDES.map((s, i) => (
-        <Image key={s.src} src={s.src} alt={i === slide ? s.alt : ''} className={`pr-hero-img ${i === slide ? 'on' : ''}`} eager={i === 0} />
-      ))}
+      <Image src={IMG + 'villa-hero.png'} alt="Praneeta Singapore Town Phase-II villa with landscaped grounds" className="pr-hero-img" eager />
 
       <div className="pr-hero-in">
         <span className="pr-status">
@@ -360,15 +350,15 @@ function Hero() {
             <strong>
               <Counter to={35} />
             </strong>
-            <span>Exclusive villas</span>
+            <span>Villas</span>
           </div>
           <div>
-            <strong>150–190</strong>
-            <span>Sq yds, plot sizes</span>
+            <strong>2</strong>
+            <span>Acres,gated</span>
           </div>
           <div>
-            <strong>2,290–2,323</strong>
-            <span>Built-up sq ft, east–west</span>
+            <strong>4 BHK</strong>
+            <span>G+2</span>
           </div>
           <div>
             <strong>{PROJECT.rate}</strong>
@@ -377,11 +367,6 @@ function Hero() {
         </div>
       </div>
 
-      <div className="pr-dots" role="tablist" aria-label="Hero images">
-        {HERO_SLIDES.map((s, i) => (
-          <button key={s.src} type="button" role="tab" aria-selected={i === slide} aria-label={`Show image ${i + 1}`} className={i === slide ? 'on' : ''} onClick={() => setSlide(i)} />
-        ))}
-      </div>
     </header>
   );
 }
@@ -453,14 +438,8 @@ function Overview() {
       <div className="pr-glance">
         <Reveal className="pr-head">
           <p className="pr-eyebrow">Project overview</p>
-          <h2>Luxury and tranquility, <em>in Shankarpally.</em></h2>
-          <p>Praneeta Singapore Town Phase-II is a rare blend of luxury and tranquility: modern living with nature’s serenity, in one of Hyderabad’s most promising growth corridors, close to IT hubs, top schools, reputed hospitals and entertainment zones.</p>
-          <p>Spread across 2 acres 10 guntas, this exclusive gated community has 35 premium villas with G+2 floors and spacious 4 BHK layouts. Plot sizes range from 150 to 190 sq yds; the standard 150 sq yd east- and west-facing plans offer 2,290 sq ft and 2,323 sq ft built-up area, respectively.</p>
-          <div className="pr-price-card">
-            <span>Starting price*</span>
-            <strong>{PROJECT.from}</strong>
-            <small>{PROJECT.rate} per sq ft · East-facing standard · 150 sq yd · 2,290 sq ft</small>
-          </div>
+          <h2>Experience Premium Villa Living <em>in Shankarpally</em></h2>
+          <p>Discover 35 spacious 4 BHK villas in a gated community.<br />Choose from east- and west-facing G+2 homes.</p>
         </Reveal>
         <Reveal delay={120}>
           <h3>At a glance</h3>
@@ -481,28 +460,17 @@ function Overview() {
 /* 2. Highlights */
 function Highlights() {
   return (
-    <section className="pr-sec tone-navy" id="highlights">
-      <Heading eyebrow="Key highlights" title={<>Well connected, <em>peacefully placed.</em></>} />
+    <section className="pr-sec tone-white" id="highlights">
+      <Heading eyebrow="Project highlights" title={<>Gated villas with <em>landscaped grounds.</em></>} />
       <div className="pr-points">
         {HIGHLIGHTS.map((h, i) => (
-          <Reveal key={h.title} delay={i * 60}>
+          <Reveal key={h.to ?? h.text0} delay={i * 60}>
             <strong>{h.to ?? h.text0}</strong>
-            <span className="pr-point-label">{h.title}</span>
+            {h.title && <span className="pr-point-label">{h.title}</span>}
             <p>{h.text}</p>
           </Reveal>
         ))}
       </div>
-      <Reveal className="pr-why">
-        <p className="pr-eyebrow">Why choose this villa?</p>
-        <ul className="pr-why-grid">
-          {WHY.map((w, i) => (
-            <li key={w}>
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              {w}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
     </section>
   );
 }
@@ -510,43 +478,42 @@ function Highlights() {
 /* 3. Floor plans */
 function Plans({ onOpen }) {
   const [facing, setFacing] = useState('east');
-  const [id, setId] = useState('ground');
   const set = PLANS[facing];
-  const plan = set.floors.find((p) => p.id === id);
-  const items = set.floors.map((p) => ({ src: IMG + p.image, alt: `${set.label} ${p.label} plan, ${p.area} sq ft` }));
+  const items = set.floors.map((floor) => ({
+    src: IMG + floor.image,
+    alt: `${set.label} ${floor.label} plan, ${floor.area} sq ft`,
+  }));
+
   return (
     <section className="pr-sec tone-white" id="plans">
-      <Heading eyebrow="Floor plans · 150 sq yds" title="Four bedrooms. Three floors. Your terrace.">
-        <p>Choose east or west facing, then a floor.</p>
-      </Heading>
-      <div className="pr-plan-bar">
-      <div className="pr-plan-buttons" role="group" aria-label="Facing">
-        {Object.entries(PLANS).map(([key, p]) => (
-          <button key={key} type="button" aria-pressed={key === facing} onClick={() => setFacing(key)}>{p.label}</button>
+      <Heading eyebrow="Floor plans" title="Four bedrooms. Three floors. Your terrace." />
+      <div className="pr-plan-buttons" role="group" aria-label="Villa facing">
+        {Object.entries(PLANS).map(([key, option]) => (
+          <button key={key} type="button" aria-pressed={key === facing} onClick={() => setFacing(key)}>{option.label}</button>
         ))}
-      </div>
-      <div className="pr-plan-buttons" role="group" aria-label="Floor">
-        {set.floors.map((p) => (
-          <button key={p.id} type="button" aria-pressed={p.id === id} onClick={() => setId(p.id)}>{p.label}</button>
-        ))}
-      </div>
       </div>
       <div className="pr-plan-showcase">
-        <aside className="pr-plan-details" aria-label="Plan details">
-          <span className="pr-plan-type">{set.label}</span>
-          <h3>{plan.label}</h3>
+        <aside className="pr-plan-details" aria-live="polite">
+          <span>Villa</span>
+          <h3>{facing === 'east' ? 'East Floor Plan' : 'West Floor Plan'}</h3>
           <dl>
-            <div><dt>Floor area</dt><dd>{plan.area} sq ft</dd></div>
             <div><dt>Plot size</dt><dd>150 sq yds</dd></div>
-            <div><dt>Total built-up</dt><dd>{set.total}</dd></div>
+            <div><dt>Built-up area</dt><dd>{set.total}</dd></div>
           </dl>
-          <p className="pr-plan-facing">{set.floors.map((f) => f.area).join(' + ')} sq ft</p>
+          <p>{set.label} villa</p>
         </aside>
-        <button type="button" className="pr-plan" key={facing + id} onClick={() => onOpen(items, set.floors.indexOf(plan))} aria-label={`Enlarge ${plan.label} plan`}>
-          <Image src={IMG + plan.image} alt={`${set.label} ${plan.label} plan`} />
-          <span className="pr-hint">Click to enlarge and zoom</span>
-        </button>
+        <div className="pr-floor-grid">
+          {set.floors.map((floor, index) => (
+            <figure className="pr-floor-card" key={floor.id}>
+              <button type="button" className="pr-plan" onClick={() => onOpen(items, index)} aria-label={`Enlarge ${items[index].alt}`}>
+                <Image key={items[index].src} src={items[index].src} alt="" />
+              </button>
+              <figcaption>{floor.label} · {floor.area} sq ft</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
+      <p className="pr-plan-note">Ground, first and second floors are shown in order. Dimensions and room legends are in the enlarged view.</p>
     </section>
   );
 }
@@ -595,12 +562,13 @@ function Amenities({ onOpen }) {
     <section className="pr-sec tone-navy" id="amenities">
       <Heading eyebrow="Amenities" title={<>Celebrate the finer side of life, <em>every day.</em></>} />
       <div className="pr-amen-grid">
-        {pics.map((p, i) => (
-          <Reveal key={p.src} delay={i * 70}>
-            <button type="button" onClick={() => onOpen(pics, i)} aria-label={`Open image: ${p.alt}`}>
-              <Image src={p.src} alt={p.alt} />
-              <span>{p.alt}</span>
+        {AMENITIES.map(({ image, title, description }, i) => (
+          <Reveal key={image} className="pr-amen-card" delay={i * 70}>
+            <button type="button" onClick={() => onOpen(pics, i)} aria-label={`Open image: ${title}`} aria-describedby={`pr-amenity-description-${i}`}>
+              <Image src={pics[i].src} alt="" />
             </button>
+            <h3>{title}</h3>
+            <p id={`pr-amenity-description-${i}`} className="pr-amen-description">{description}</p>
           </Reveal>
         ))}
       </div>
@@ -608,22 +576,36 @@ function Amenities({ onOpen }) {
   );
 }
 
-/* 6. Layout & location */
-function LayoutSection({ onOpen }) {
-  const layout = { src: IMG + 'layout.jpg', alt: 'Praneeta Singapore Town Phase-II layout with numbered villa plots, social infrastructure and parks' };
+function Features() {
   return (
-    <section className="pr-sec tone-sand" id="layout">
-      <Heading eyebrow="Community layout" title={<>2 acres of serenity. <em>35 villas of luxury.</em></>} />
+    <section className="pr-sec tone-navy" id="features">
+      <Heading eyebrow="Project features" title={<>Thoughtful details, <em>built in.</em></>}>
+        <p>Conceived and executed to offer amenities which surpass the best in the market, with your comfort in mind.</p>
+      </Heading>
+      <Reveal><Ticks items={VILLA_FEATURES} cols /></Reveal>
+    </section>
+  );
+}
+
+/* Master plan */
+function LayoutSection({ onOpen }) {
+  const layout = { src: IMG + 'layout.png', alt: 'Aerial view of Praneeta Singapore Town with numbered villas, social infrastructure and park' };
+  return (
+    <section className="pr-sec tone-beige-glass" id="layout">
       <div className="pr-master-grid">
-        <Reveal className="pr-master-card">
-          <button type="button" onClick={() => onOpen([layout], 0)} aria-label="Enlarge project layout">
+        <Reveal className="pr-head pr-master-copy">
+          <p className="pr-eyebrow">Master plan</p>
+          <h2>35 villas across <em>2 acres.</em></h2>
+          <p>At <strong>Praneeta Singapur Town Phase-2</strong>, we believe a home should offer more than just living space—it should provide comfort, security, nature, and a premium lifestyle. Designed with modern architecture and world-class amenities, our gated villa community offers spacious <strong>4 BHK luxury villas</strong> in one of Hyderabad’s fastest-growing residential destinations, <strong>Shankarpally</strong>.</p>
+          <Link className="btn btn-dark pr-master-cta" to="/contact">
+            Book Your Viewing <Arrow />
+          </Link>
+        </Reveal>
+        <Reveal className="pr-master-card" delay={140}>
+          <button type="button" onClick={() => onOpen([layout], 0)} aria-label="Enlarge Praneeta master plan">
             <Image src={layout.src} alt={layout.alt} />
             <span className="pr-plan-caption"><span>Community layout</span><strong>Enlarge <Arrow diagonal /></strong></span>
           </button>
-        </Reveal>
-        <Reveal delay={140}>
-          <h3>Layout features</h3>
-          <Ticks items={LAYOUT_POINTS} />
         </Reveal>
       </div>
     </section>
@@ -632,13 +614,13 @@ function LayoutSection({ onOpen }) {
 
 /* 7. Location */
 function Location() {
-  const q = encodeURIComponent('Shankarpally, Hyderabad');
+  const q = encodeURIComponent('Praneeta Singapur Town Phase-II, Brahmagupta Rd, Shankarpalle, Telangana 501203');
   return (
     <section className="pr-sec tone-neutral" id="location">
       <Heading eyebrow="Shankarpally, Hyderabad" title="Peaceful surroundings, within easy reach." />
       <div className="pr-row pr-location-grid">
         <Reveal className="pr-map">
-          <iframe title="Map of Shankarpally, Hyderabad" src={`https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <iframe title="Map of Praneeta Singapore Town Phase-II" src={`https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <div className="pr-map-actions">
             <span>{PROJECT.location}</span>
             <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer">Get directions <Arrow diagonal /></a>
@@ -695,32 +677,27 @@ function Contact() {
   return (
     <section className="pr-sec tone-neutral" id="contact">
       <div className="pr-contact-grid">
-        <Reveal className="pr-dev">
-          <p className="pr-eyebrow">Praneeta Developers</p>
-          <h2>Visit us, call us.</h2>
-          <address>
-            Office: {PROJECT.address}
-            <br />
-            {PROJECT.phones.map(([label, tel], i) => (
-              <span key={tel}>{i > 0 && ', '}<a href={`tel:${tel}`}>{label}</a></span>
-            ))}
-          </address>
-          <p className="pr-assoc">In association with <b>{PROJECT.partner}</b></p>
-          <Link className="pr-master-cta" to="/contact">Book a site visit <Arrow /></Link>
+        <Reveal className="pr-contact-brands">
+          <Logo collaborator={{ name: PROJECT.developer, src: PRANEETA_LOGO }} />
         </Reveal>
-        <Reveal className="pr-approvals" delay={120}>
-          <div>
-            <Image src={IMG + 'hmda.jpg'} alt="HMDA logo" />
-            <p className="ref">{PROJECT.hmda}<br /><span>Dt. {PROJECT.hmdaDate}</span></p>
-          </div>
-          <div>
-            <Image src={IMG + 'ts-rera.jpg'} alt="Telangana RERA logo" />
-            <p className="ref">Reg. No. {PROJECT.rera}</p>
-          </div>
-        </Reveal>
+        <div className="pr-approval-column">
+          <Heading eyebrow="Project approvals" title="Approved by" />
+          <Reveal className="pr-approvals" delay={120}>
+            <div>
+              <Image src={IMG + 'hmda.jpg'} alt="HMDA logo" />
+              <p className="ref">{PROJECT.hmda}<br /><span>Dt. {PROJECT.hmdaDate}</span></p>
+            </div>
+            <div>
+              <Image src={IMG + 'ts-rera.jpg'} alt="Telangana RERA logo" />
+              <p className="ref">Reg. No. {PROJECT.rera}</p>
+            </div>
+          </Reveal>
+        </div>
       </div>
       <p className="pr-legal">
-        Disclaimer: This page is intended only as a conceptual presentation of the project and does not constitute a legal offering. The promoters reserve the right to make changes in elevation, plans, specifications and other details as may be deemed necessary. *Starting price is indicative for the 150 sq yd east-facing plan (2,290 sq ft) and subject to change.
+        Developed by {PROJECT.developer} · TG-RERA {PROJECT.rera} · HMDA layout permit {PROJECT.hmda} · Price is indicative and subject to change.
+        <br />
+        This page is a conceptual presentation of the project and not a legal offering.
       </p>
     </section>
   );
@@ -739,10 +716,11 @@ export default function PraneetaSingaporeTown() {
       <SectionNav />
       <Overview />
       <Highlights />
+      <Features />
+      <LayoutSection onOpen={open} />
       <Plans onOpen={open} />
       <Gallery onOpen={open} isLightboxOpen={Boolean(lb)} />
       <Amenities onOpen={open} />
-      <LayoutSection onOpen={open} />
       <Location />
       <Specs />
       <Contact />
@@ -798,6 +776,7 @@ html,body{overflow-x:clip}
 .praneeta #features{gap:18px;padding-block:clamp(32px,4vw,56px)}
 .praneeta :is(#features,#specs)::before{background:var(--footer-background,linear-gradient(135deg,#0b3b6d,#0a2848))}
 .praneeta #features .pr-ticks{margin-top:0}
+.praneeta #features .pr-head{max-width:980px}
 .praneeta .pr-head{max-width:760px}
 .praneeta .pr-head p{font-size:1.05rem}
 .praneeta .pr-note{font-size:.84rem;margin-top:-10px}
@@ -819,11 +798,10 @@ html,body{overflow-x:clip}
 .praneeta .pr-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
 .praneeta .pr-rv.in{opacity:1;transform:none}
 
-/* ---------- hero slider: first thing on the page, content on top in white ---------- */
+/* ---------- hero ---------- */
 .praneeta .pr-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100vh;height:100svh;min-height:640px;overflow:hidden;background:#0f2238}
 .praneeta .pr-hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,24,42,.5) 0%,rgba(10,24,42,.3) 35%,rgba(10,24,42,.82) 100%)}
-.praneeta .pr-hero-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
-.praneeta .pr-hero-img.on{opacity:1;animation:pr-ken 24s ease-in-out infinite alternate}
+.praneeta .pr-hero-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .praneeta .pr-hero-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--nav-top,84px) + var(--nav-h,0px) + 24px) 20px 68px;text-align:center;color:#fff}
 .praneeta .pr-hero .pr-status{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.82rem;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .praneeta .pr-hero .pr-status i{width:8px;height:8px;border-radius:50%;background:#2fb36b;animation:pr-pulse 2s ease-in-out infinite}
@@ -836,13 +814,10 @@ html,body{overflow-x:clip}
 .praneeta .pr-hero-facts>div:first-child{border-left:0}
 .praneeta .pr-hero-facts strong{display:block;font-family:var(--sans);font-size:clamp(2rem,3.6vw,3rem);font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;color:#fff}
 .praneeta .pr-hero-facts>div>span{display:block;margin-top:8px;color:rgba(255,255,255,.86);font-size:.92rem}
-.praneeta .pr-dots{position:absolute;left:50%;bottom:clamp(20px,3vw,34px);z-index:3;display:flex;gap:8px;transform:translateX(-50%)}
-.praneeta .pr-dots button{width:34px;height:3px;padding:0;border:0;border-radius:3px;background:rgba(255,255,255,.5);transition:background .3s,width .3s}
-.praneeta .pr-dots button.on{width:52px;background:#dcebf8}
 
-/* ---------- section nav: full-width bar right under the slider ---------- */
+/* ---------- section nav ---------- */
 .praneeta .pr-nav{position:sticky;top:calc(var(--nav-top,84px) + var(--nav-h,0px) + 8px);z-index:20;height:52px;margin-bottom:-52px;padding-top:8px;pointer-events:none}
-.praneeta #overview{padding-block:clamp(76px,8vw,92px) clamp(32px,4vw,56px)}
+.praneeta #overview{padding-block:clamp(64px,6vw,72px) clamp(20px,3vw,32px)}
 .praneeta .pr-nav-in{display:flex;gap:6px;width:max-content;max-width:100%;margin:0 auto;padding:6px;border-radius:999px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px var(--line),0 8px 24px rgba(15,34,56,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .praneeta .pr-nav[data-compact="true"]:not(:has(:focus-visible)) a:not(.on){display:none}
 .praneeta .pr-nav-in::-webkit-scrollbar{display:none}
@@ -894,12 +869,12 @@ html,body{overflow-x:clip}
 .praneeta .pr-ticks li{position:relative;padding-left:32px;color:var(--ink);font-weight:500;line-height:1.5}
 .praneeta .pr-ticks li::before{content:'';position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:rgba(53,93,131,.18)}
 .praneeta .pr-ticks li::after{content:'';position:absolute;left:8px;top:6px;width:5px;height:9px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.praneeta .pr-glance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:start}
-.praneeta .pr-lineart{width:100%;max-width:360px;margin-top:16px;mix-blend-mode:multiply;opacity:.85}
+.praneeta .pr-glance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,36px);align-items:start}
 .praneeta dl{margin:0}
-.praneeta .pr-glance dl{padding:6px 28px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.8);box-shadow:0 14px 40px rgba(33,69,111,.08)}
-.praneeta .pr-glance dl>div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.praneeta .pr-glance dl{padding:4px 24px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.8);box-shadow:0 14px 40px rgba(33,69,111,.08)}
+.praneeta .pr-glance dl>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
 .praneeta .pr-glance dl>div:last-child{border-bottom:0}
+.praneeta .pr-glance dd{min-width:0;overflow-wrap:anywhere}
 .praneeta dt{color:var(--mute)}
 .praneeta dd{margin:0;color:var(--ink);font-weight:600;text-align:right}
 
@@ -920,35 +895,20 @@ html,body{overflow-x:clip}
 .praneeta .pr-plan-buttons button{padding:7px clamp(9px,1.4vw,16px);border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:.92rem;font-weight:500}
 .praneeta .pr-plan-buttons button:hover{background:rgba(33,69,111,.08);color:var(--ink)}
 .praneeta .pr-plan-buttons button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600}
-.praneeta .pr-plan-showcase{display:grid;grid-template-columns:minmax(190px,.28fr) minmax(0,1fr);align-items:stretch;gap:clamp(14px,2.4vw,32px);width:100%;padding:clamp(12px,1.8vw,22px);border:1.5px solid rgba(53,93,131,.6);border-radius:28px;background:#f1eee8}
-.praneeta .pr-plan-details{display:grid;align-content:center;justify-items:start;gap:clamp(12px,1.6vw,22px);min-width:0;padding:clamp(8px,1.4vw,20px)}
-.praneeta .pr-plan-type{padding:7px 13px;border-radius:8px;background:#d7b05e;color:#29251d;font-size:.82rem;font-weight:600}
-.praneeta .pr-plan-details h3{margin:0;color:#131820;font-size:clamp(1.45rem,2.5vw,2.2rem);line-height:1.1}
-.praneeta .pr-plan-details dl{display:grid;gap:clamp(12px,1.6vw,22px);margin:0}
-.praneeta .pr-plan-details dl div{display:grid;gap:3px}
-.praneeta .pr-plan-details dt{color:#69717d;font-size:.92rem}
-.praneeta .pr-plan-details dd{margin:0;color:#161b22;font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:600}
-.praneeta .pr-plan-facing{margin:0;color:var(--ink);font-weight:600}
 @media(max-width:640px){
   .praneeta .pr-plan-buttons{gap:6px;padding:0;border:0;background:none;box-shadow:none}
   .praneeta .pr-plan-buttons button{min-height:44px;padding:6px 10px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:.82rem}
   .praneeta .pr-plan-buttons button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-  .praneeta .pr-plan-showcase{grid-template-columns:1fr;gap:10px}
-  .praneeta .pr-plan-details{gap:12px;padding:8px}
-}
-.praneeta .pr-plan{position:relative;display:block;width:100%;min-width:0;margin:0;padding:8px;border:1.5px solid rgba(53,93,131,.35);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 44px rgba(33,69,111,.1)}
-.praneeta .pr-plan img{width:100%;height:auto;border-radius:18px}
-.praneeta .pr-master-card button{
+}.praneeta .pr-master-card button{
   display:grid;width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:16px;
   background:#fff;box-shadow:0 8px 24px rgba(33,69,111,.08);
 }
-.praneeta .pr-master-card img{width:100%;height:auto;max-height:430px;object-fit:contain;border-radius:10px}
+.praneeta .pr-master-card img{width:100%;height:clamp(240px,34vw,405px);object-fit:cover;border-radius:10px}
 .praneeta .pr-plan-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:9px 6px 2px;text-align:left;font-size:.85rem;color:var(--mute)}
 .praneeta .pr-plan-caption strong{display:inline-flex;align-items:center;gap:6px;color:var(--acc)}
 .praneeta .pr-master-card button:hover .pr-plan-caption strong{text-decoration:underline}
 .praneeta .pr-hint{position:absolute;top:14px;right:14px;padding:6px 12px;border-radius:999px;background:rgba(15,34,56,.72);color:#fff;font-size:.74rem;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
-.praneeta .pr-plan .pr-hint{top:24px;right:24px}
-.praneeta .pr-plan:is(:hover,:focus-visible) .pr-hint,.praneeta .pr-frame button:hover .pr-hint{opacity:1}
+.praneeta .pr-frame button:hover .pr-hint{opacity:1}
 
 /* amenities */
 .praneeta :is(#amenities,#location){gap:18px;padding-block:clamp(32px,4vw,52px)}
@@ -998,11 +958,10 @@ html,body{overflow-x:clip}
 .praneeta .pr-pics.n4 .p4{grid-column:span 6}
 
 /* master plan */
-.praneeta #masterplan{padding-block:clamp(30px,4vw,52px)}
+.praneeta #layout{padding-block:clamp(30px,4vw,52px)}
 .praneeta .pr-master-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,40px);align-items:center}
-.praneeta .pr-master-copy p{max-width:52ch}
-.praneeta .pr-master-cta{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;box-shadow:0 8px 20px rgba(33,69,111,.2)}
-.praneeta .pr-master-cta:hover{background:var(--night)}
+.praneeta .pr-master-copy p:not(.pr-eyebrow){max-width:52ch}
+.praneeta .pr-master-cta{margin-top:16px;box-shadow:0 8px 20px rgba(33,69,111,.2)}
 .praneeta .pr-master-card{min-width:0}
 @media(max-width:800px){.praneeta .pr-master-grid{grid-template-columns:1fr}}
 
@@ -1050,21 +1009,21 @@ html,body{overflow-x:clip}
 .praneeta .pr-logo{max-width:230px;height:auto;mix-blend-mode:multiply}
 .praneeta #developer .pr-row>div:first-child>.pr-logo{max-width:190px}
 .praneeta #developer .pr-row>div:first-child>.pr-logo.brand{margin-top:12px;max-width:160px}
-.praneeta address{margin-top:10px;color:var(--mute);font-style:normal;overflow-wrap:anywhere}
-.praneeta address a{color:var(--ink);font-weight:600}
 .praneeta .pr-team{display:grid;gap:0;margin-top:12px;border-top:1px solid var(--line)}
 .praneeta .pr-team>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .praneeta .pr-team span{color:var(--acc);font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .praneeta .pr-team img{max-width:min(100%,120px);max-height:48px;object-fit:contain}
 .praneeta .pr-team p{margin:0;font-size:.88rem;line-height:1.5}
 
-.praneeta .pr-legal{margin:0;padding-top:12px;border-top:1px solid var(--line)}
+.praneeta .pr-legal{margin:0;padding-top:8px;border-top:1px solid var(--line)}
 
 .praneeta .pr-amen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .praneeta .pr-amen-grid button{position:relative;display:block;width:100%;overflow:hidden;padding:0;border:0;border-radius:18px;background:rgba(255,255,255,.08)}
-.praneeta .pr-amen-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s var(--ease)}
-.praneeta .pr-amen-grid button:hover img{transform:scale(1.05)}
-.praneeta .pr-amen-grid span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(15,34,56,.82));color:#fff;font-weight:600;text-align:left}
+.praneeta .pr-amen-grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.praneeta .pr-amen-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:8px}
+.praneeta .pr-amen-card h3{margin:4px 0 0;text-wrap:balance}
+.praneeta .pr-amen-description{margin:0;text-align:justify}
+@media(max-width:640px){.praneeta .pr-amen-description{text-align:start}}
 .praneeta .pr-highlight-copy .pr-places{margin-bottom:16px}
 .praneeta .pr-places{display:grid;margin:0;padding:0;list-style:none}
 .praneeta .pr-places li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:.95rem}
@@ -1072,35 +1031,30 @@ html,body{overflow-x:clip}
 .praneeta .pr-map-small{margin-top:18px}
 .praneeta .pr-map-small iframe{min-height:220px}
 .praneeta .pr-contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.praneeta .pr-assoc{margin:10px 0 0}
-.praneeta address a{white-space:nowrap}
-.praneeta .pr-approvals{display:grid;gap:14px;padding:clamp(16px,2.4vw,28px);border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 28px rgba(33,69,111,.08)}
-.praneeta .pr-approvals>div{display:flex;align-items:center;gap:20px}
-.praneeta .pr-approvals>div+div{padding-top:14px;border-top:1px solid var(--line)}
-.praneeta .pr-approvals img{flex:none;width:110px;height:76px;object-fit:contain;mix-blend-mode:multiply}
-.praneeta .pr-approvals .ref{margin:0;color:var(--ink);font-weight:700;word-break:break-all}
+.praneeta .pr-contact-brands{text-align:center;color:var(--navy)}
+.praneeta .pr-contact-brands img{width:min(100%,220px);height:auto;margin-inline:auto;object-fit:contain}
+.praneeta .pr-contact-brands .co-name{font-size:clamp(1.05rem,2vw,1.6rem);font-weight:700}
+.praneeta .pr-approval-column{display:grid;gap:6px}
+.praneeta .pr-approval-column .pr-eyebrow{margin-bottom:4px}
+.praneeta .pr-approvals{display:grid;border-top:1px solid var(--line)}
+.praneeta .pr-approvals>div{display:grid;grid-template-columns:clamp(70px,10vw,110px) minmax(0,1fr);align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.praneeta .pr-approvals img{width:100%;height:48px;object-fit:contain;mix-blend-mode:multiply}
+.praneeta .pr-approvals .ref{margin:0;color:var(--ink);overflow-wrap:anywhere}
 .praneeta .pr-approvals .ref span{color:var(--mute);font-weight:500;font-size:.86rem}
-.praneeta #contact{gap:18px;padding-block:clamp(30px,4vw,52px)}
+.praneeta #contact{gap:12px;padding-block:clamp(20px,2.5vw,32px)}
 .praneeta .pr-hero-facts strong,.praneeta .pr-hero-facts strong *{font:inherit;line-height:1.15;white-space:nowrap}
 .praneeta .pr-hero-facts strong{font-family:var(--sans);font-size:clamp(1.9rem,3.6vw,3rem);font-weight:500;height:1.15em}
 .praneeta .pr-hero-facts>div{display:flex;flex-direction:column;align-items:center;text-align:center}
-.praneeta .pr-price-card{display:inline-grid;gap:2px;margin-top:8px;padding:16px 24px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(33,69,111,.1)}
-.praneeta .pr-price-card span{color:var(--acc);font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.praneeta .pr-price-card strong{font-family:var(--sans);font-size:clamp(2rem,4vw,2.8rem);font-weight:600;line-height:1.1;color:var(--ink)}
-.praneeta .pr-price-card small{color:var(--mute);font-size:.86rem}
-.praneeta .pr-glance .pr-head p+p{margin-top:-6px}
 @media(max-width:960px){.praneeta .pr-amen-grid{grid-template-columns:repeat(2,1fr)}.praneeta .pr-contact-grid{grid-template-columns:1fr}}
-@media(max-width:640px){.praneeta .pr-hero-facts strong{font-size:1.7rem}.praneeta .pr-approvals>div{flex-direction:column;align-items:flex-start;gap:10px}}
+@media(max-width:640px){.praneeta .pr-hero-facts strong{font-size:1.7rem}}
 
 /* ---- tighten pass ---- */
 .praneeta .pr-sec{gap:18px;padding-block:clamp(32px,4vw,52px);scroll-margin-top:118px}
-.praneeta #overview{padding-top:clamp(76px,8vw,92px)}
 .praneeta .pr-head p:not(.pr-eyebrow){font-size:1rem}
 .praneeta .pr-sec h2{margin-bottom:6px}
 
 /* highlights */
 .praneeta #highlights{gap:16px}
-.praneeta .pr-points>div{padding:clamp(12px,1.6vw,18px)}
 .praneeta .pr-hl-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .praneeta .pr-hl-card{padding:clamp(16px,2.2vw,26px);border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(33,69,111,.08)}
 .praneeta .pr-hl-card h3{margin:0 0 8px;font-size:1.15rem;color:var(--ink)}
@@ -1114,49 +1068,35 @@ html,body{overflow-x:clip}
 .praneeta .pr-hl-card.dark .pr-ticks li::after{border-color:#dcebf8}
 
 /* floor plans */
-.praneeta #plans{gap:14px}
-.praneeta .pr-plan-bar{display:flex;flex-wrap:wrap;gap:10px 14px}
-.praneeta .pr-plan-showcase{grid-template-columns:minmax(200px,.26fr) minmax(0,1fr);align-items:center;padding:clamp(10px,1.4vw,16px);gap:clamp(12px,2vw,24px);border-radius:24px}
-.praneeta .pr-plan-details{padding:clamp(6px,1vw,14px);gap:12px}
-.praneeta .pr-plan-details dl{gap:12px}
-.praneeta .pr-plan{display:grid;place-items:center;padding:8px;border-radius:18px;background:#fff}
-.praneeta .pr-plan img{width:auto;max-width:100%;height:auto;max-height:min(62vh,520px);margin:0 auto;object-fit:contain;border-radius:12px}
-@media(max-width:800px){
-  .praneeta .pr-plan-showcase{grid-template-columns:1fr}
-  .praneeta .pr-plan-details{grid-template-columns:1fr 1fr;align-items:end}
-  .praneeta .pr-plan-details h3,.praneeta .pr-plan-facing{grid-column:1/-1}
-  .praneeta .pr-plan-details dl{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
-  .praneeta .pr-plan img{max-height:60vh}
+.praneeta #plans{gap:10px;padding-block:clamp(24px,3vw,36px)}.praneeta .pr-plan-showcase{display:grid;grid-template-columns:minmax(180px,.28fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.4vw,32px);padding:clamp(12px,1.8vw,22px);border:1px solid rgba(53,93,131,.6);border-radius:28px;background:#f1eee8}
+.praneeta .pr-plan-details{display:grid;justify-items:start;gap:16px;padding:clamp(8px,1.4vw,20px)}
+.praneeta .pr-plan-details>span{padding:7px 13px;border-radius:8px;background:#d7b05e;color:#29251d;font-size:.82rem;font-weight:600}
+.praneeta .pr-plan-details h3,.praneeta .pr-plan-details p{margin:0}
+.praneeta .pr-plan-details dl{display:grid;gap:14px}
+.praneeta .pr-plan-details dd{text-align:start}
+.praneeta .pr-floor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 14px 36px rgba(33,69,111,.1)}
+.praneeta .pr-floor-card{min-width:0;margin:0;text-align:center;color:var(--ink)}
+.praneeta .pr-floor-card figcaption{padding:6px 4px 0;font-size:.85rem}
+.praneeta .pr-plan-note{margin:0}
+.praneeta .pr-plan{display:grid;place-items:center;width:100%;height:clamp(180px,28vw,360px);padding:8px;border:0;border-radius:12px;background:#f0f0f0;cursor:zoom-in}
+.praneeta .pr-plan img{width:100%;height:100%;min-height:0;object-fit:contain}
+@media(max-width:800px){.praneeta .pr-plan-showcase{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .praneeta .pr-floor-grid{grid-template-columns:1fr}
+  .praneeta .pr-plan{height:min(62vh,320px)}
 }
 
-/* layout */
-.praneeta #layout{gap:16px}
-.praneeta #layout .pr-master-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:clamp(14px,2.4vw,30px)}
-.praneeta #layout .pr-master-card img{max-height:none;width:100%;object-fit:contain}
-.praneeta #layout h3{margin:0 0 4px;font-size:1.15rem}
-.praneeta #layout .pr-ticks{gap:9px;margin-top:10px}
 .praneeta .pr-map-small{margin-top:14px}
 .praneeta .pr-map-small iframe{min-height:200px;height:200px;flex:none}
-@media(max-width:800px){.praneeta #layout .pr-master-grid,.praneeta .pr-hl-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.praneeta .pr-hl-grid{grid-template-columns:1fr}}
 
 .praneeta #location{gap:16px}
 .praneeta .pr-location-nearby .pr-places li:last-child{border-bottom:0}
 .praneeta .pr-location-nearby .pr-note{margin:10px 0 0}
 .praneeta #highlights .pr-hl-card.dark .pr-ticks.two{margin-top:12px}
 
-/* highlights on blue */
-.praneeta #highlights{gap:14px;padding-block:clamp(28px,3.6vw,44px)}
-.praneeta #highlights .pr-points{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08);box-shadow:none;backdrop-filter:blur(6px)}
-.praneeta #highlights .pr-points>div+div{border-color:rgba(255,255,255,.2)}
-.praneeta #highlights .pr-points strong{color:#fff}
-.praneeta #highlights .pr-point-label{color:#e1c8aa}
-.praneeta #highlights .pr-points p{color:rgba(255,255,255,.82)}
-.praneeta .pr-why .pr-eyebrow{margin-bottom:8px;color:#e1c8aa}
-.praneeta .pr-why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.praneeta .pr-why-grid li{display:grid;align-content:start;gap:6px;padding:14px 16px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-weight:500;line-height:1.4}
-.praneeta .pr-why-grid span{color:#e1c8aa;font-family:var(--sans);font-size:1.05rem;font-weight:600}
-@media(max-width:960px){.praneeta .pr-why-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.praneeta .pr-why-grid{grid-template-columns:1fr}.praneeta .pr-why-grid li{grid-template-columns:auto 1fr;align-items:center;gap:12px;padding:11px 14px}}
+/* Project highlights */
+.praneeta #highlights{gap:16px;padding-block:clamp(30px,4vw,52px)}
 
 /* location, tighter */
 .praneeta #location{gap:12px;padding-block:clamp(24px,3vw,38px)}
@@ -1168,7 +1108,6 @@ html,body{overflow-x:clip}
 .praneeta #location .pr-places li{padding:6px 0;font-size:.92rem}
 @media(max-width:960px){.praneeta #location .pr-location-grid{grid-template-columns:1fr}}
 
-@keyframes pr-ken{from{transform:scale(1)}to{transform:scale(1.09)}}
 @keyframes pr-pulse{0%,100%{box-shadow:0 0 0 0 rgba(88,214,141,.6)}50%{box-shadow:0 0 0 7px rgba(88,214,141,0)}}
 @keyframes pr-pop{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
 
