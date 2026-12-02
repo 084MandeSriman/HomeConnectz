@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
 
 /* ------------------------------------------------------------------ */
 /*  Images live in  public/images/services/solar/                      */
@@ -26,7 +25,7 @@ export const SERVICE = {
   image: IMG + 'hero.jpg',
   fallback: '/images/services/solar.svg',
   summary:
-    'Design, engineering, installation and maintenance of grid-connected and off-grid solar PV systems, from Hyderabad rooftops to utility-scale plants across India.',
+    'Design, engineering, installation and maintenance of solar by our partner, Helios.',
   stat: ['900+', 'rooftop installations'],
   points: ['Grid-connected and off-grid systems', 'Net-metering and CEIG approvals', 'Design, installation and maintenance'],
   options: [
@@ -149,14 +148,6 @@ const LEADERS = [
   },
 ];
 
-const CONTACT = {
-  phone: '+91 98663 84827',
-  phoneHref: 'tel:+91 98663 84827',
-  web: 'www.heliosenergy.in',
-  webHref: 'https://www.heliosenergy.in',
-  email: 'homeconnectzmarketing@gmail.com',
-};
-
 /* ------------------------------------------------------------------ */
 /*  Styles                                                             */
 /* ------------------------------------------------------------------ */
@@ -178,7 +169,7 @@ const LB_CSS = `
 `;
 
 const CSS = `
-.solar-page{padding-top:0!important;padding-bottom:clamp(20px,3vw,36px)!important;--ink:var(--navy,#21456f);--mute:var(--muted,#5d6b7c);--acc:var(--accent,#355d83);--g1:#dcebf8;--g2:#aecbe6;--night:var(--deep,#0f2238);--line:rgba(33,69,111,.16);--ease:cubic-bezier(.2,.7,.2,1)}
+.solar-page{padding-block:0!important;--ink:var(--navy,#21456f);--mute:var(--muted,#5d6b7c);--acc:var(--accent,#355d83);--g1:#dcebf8;--g2:#aecbe6;--night:var(--deep,#0f2238);--line:rgba(33,69,111,.16);--ease:cubic-bezier(.2,.7,.2,1)}
 .solar-page *{box-sizing:border-box}
 .solar-page img{display:block;max-width:100%}
 .solar-page button{font:inherit;color:inherit;cursor:pointer}
@@ -190,8 +181,6 @@ const CSS = `
 .solar-page .ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .solar-page .section{display:grid;gap:24px;margin-top:clamp(24px,3vw,40px);padding:0;scroll-margin-top:120px}
 .solar-page .hero+.section{margin-top:0;padding-top:clamp(24px,3vw,40px)}
-.solar-page .split{display:grid;grid-template-columns:.85fr 1.4fr;gap:clamp(26px,5vw,72px);align-items:start}
-.solar-page .split>*{min-width:0}
 .solar-page .sec-head{max-width:760px}
 .solar-page .sec-head p{font-size:1.05rem}
 
@@ -212,11 +201,6 @@ html,body{overflow-x:clip}
 .solar-page .intro h1{margin-bottom:16px;color:#fff}
 .solar-page .hero .intro .lede{color:#fff!important}
 .solar-page .lede{max-width:700px;font-size:clamp(1rem,1.5vw,1.18rem)}
-.solar-page .hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
-.solar-page .hero-tags span{padding:8px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(15,34,56,.42);color:#fff;font-size:.84rem;font-weight:600}
-.solar-page .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid transparent;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#1b2b40;font-weight:700;font-size:.94rem;transition:transform .3s var(--ease),box-shadow .3s}
-.solar-page .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.2)}
-.solar-page .btn.ghost{border-color:var(--ink);background:transparent;color:var(--ink)}
 
 /* hero: full screen, edge to edge, one image */
 .solar-page .hero{position:relative;isolation:isolate;display:grid;place-items:center;width:100vw;margin-left:calc(50% - 50vw);min-height:100vh;min-height:100svh;padding:calc(var(--nav-top) + var(--nav-h) + 36px) 0 48px;background:var(--night)}
@@ -224,7 +208,7 @@ html,body{overflow-x:clip}
 #solar-process{scroll-margin-top:calc(var(--nav-top) + var(--nav-h) + 16px)}
 
 /* stats */
-.solar-page .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;margin-top:clamp(20px,3vw,32px);text-shadow:none}
+.solar-page .stats{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));justify-self:center;gap:10px;width:min(880px,100%);text-align:center}
 .solar-page .stat{padding:clamp(12px,2vw,20px) 8px;border:1px solid rgba(255,255,255,.65);border-radius:16px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px)}
 .solar-page .stat strong{display:block;font-size:clamp(1.4rem,3vw,2.5rem);font-weight:600;line-height:1.05;color:var(--ink)}
 .solar-page .stat>span{display:block;margin-top:8px;color:var(--mute);font-size:.92rem}
@@ -304,12 +288,24 @@ html,body{overflow-x:clip}
 
 
 /* partners */
-.solar-page .section.solar-contact{background:#fff}
 .solar-page .solar-beige{position:relative;isolation:isolate}
 .solar-page .solar-beige::before{content:'';position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;background:#f4efe7}
 .solar-page .section.solar-process{margin-top:0;padding:clamp(24px,3vw,40px) 0}
 .solar-page .section.solar-partners,.solar-page .section.solar-values{gap:16px;padding:clamp(20px,2.5vw,32px) 0}
 .solar-page .section.solar-values{margin-top:0}
+.solar-page .section.solar-benefits{position:relative;isolation:isolate;gap:clamp(18px,2.4vw,30px);margin-top:0;padding:clamp(36px,5vw,64px) 0}
+.solar-page .solar-benefits::before{content:'';position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;background:#fff}
+.solar-page .solar-benefits h2{margin:0}
+.solar-page .benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin:0;padding:0;list-style:none}
+.solar-page .benefits-grid li{padding:clamp(16px,2.3vw,28px);border:1px solid var(--line);border-radius:16px}
+.solar-page .benefits-grid li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:12px 36px;border-color:transparent;background:linear-gradient(115deg,var(--night),var(--ink))}
+.solar-page .benefits-grid h3{margin:0 0 8px;color:var(--ink);font-size:clamp(1.18rem,1.7vw,1.5rem)!important;font-weight:600!important}
+.solar-page .benefits-grid p{margin:0}
+.solar-page .benefits-grid li:first-child h3{margin:0;color:#fff;font-size:clamp(1.55rem,2.6vw,2.2rem)!important}
+.solar-page .benefits-grid li:first-child p{color:#e5edf6}
+@media(max-width:640px){
+  .solar-page .benefits-grid,.solar-page .benefits-grid li:first-child{grid-template-columns:1fr}
+}
 .solar-page .partners{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .solar-page .partner{display:grid;align-content:start;gap:8px;padding:clamp(12px,2vw,24px)}
 .solar-page .partner+.partner{border-left:1px solid var(--line)}
@@ -338,24 +334,9 @@ html,body{overflow-x:clip}
 .solar-page .leader .role{margin:2px 0 10px;color:var(--acc);font-weight:600;font-size:.92rem}
 .solar-page .leader p:last-child{margin:0;font-size:.95rem}
 
-/* contact (plain section, light lines) */
-.solar-page .section.solar-contact{margin-top:clamp(20px,2.5vw,32px);padding-top:clamp(20px,2.5vw,32px)}
-.solar-page .solar-contact .split{gap:clamp(14px,3vw,36px);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
-.solar-page .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.solar-page .solar-contact .cta-row .btn:not(.ghost){background:var(--navy);color:#fff}
-.solar-page .reach{display:grid;margin:0;padding:4px 14px;list-style:none;border:1px solid var(--line);border-radius:16px;background:#fff}
-.solar-page .reach li{display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--ink)}
-.solar-page .reach li+li{border-top:1px solid var(--line)}
-.solar-page .reach .ico{width:34px;height:34px;padding:8px;background:var(--navy);border-radius:50%;color:#fff}
-.solar-page .reach small{display:block;color:var(--mute);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
-.solar-page .reach a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:rgba(53,93,131,.6);text-underline-offset:3px;word-break:break-word}
-
 @keyframes s-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes s-fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-@media(max-width:1100px){
-  .solar-page .solar-contact .split{grid-template-columns:1fr}
-}
 @media(max-width:860px){
   .solar-page .about,.solar-page .panel,.solar-page .leaders,.solar-page .vm,.solar-page .partners{grid-template-columns:1fr}
   .solar-page .about .frame{height:auto;min-height:0;aspect-ratio:4/3}
@@ -364,7 +345,6 @@ html,body{overflow-x:clip}
   .solar-page .pillars{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
-  .solar-page .cta-row .btn{flex:1 1 100%;justify-content:center}
   .solar-page .frame{padding:7px;border-radius:24px}
   .solar-page .frame>button,.solar-page .frame img{border-radius:17px}
   .solar-page .cap{left:16px;bottom:16px;max-width:calc(100% - 32px)}
@@ -661,25 +641,19 @@ export default function Solar() {
         <div className="intro">
           <h1>Solar panels</h1>
           <p className="lede">{SERVICE.summary}</p>
-          <div className="hero-tags">
-            <span>Grid-connected</span>
-            <span>Off-grid &amp; hybrid</span>
-            <span>Utility-scale</span>
-            <span>Rural electrification</span>
-          </div>
-          <div className="stats">
-            {STATS.map((s, i) => (
-              <Reveal className="stat" key={s.label} delay={i * 120}>
-                <strong>{s.text ? s.text : <Counter to={s.to} suffix={s.suffix} />}</strong>
-                <span>{s.label}</span>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </header>
 
       {/* About */}
       <div className="section about solar-beige">
+        <div className="stats">
+          {STATS.map((s, i) => (
+            <Reveal className="stat" key={s.label} delay={i * 120}>
+              <strong>{s.text ? s.text : <Counter to={s.to} suffix={s.suffix} />}</strong>
+              <span>{s.label}</span>
+            </Reveal>
+          ))}
+        </div>
         <Reveal>
           <Pic src={IMG + 'about.jpg'} fallback={[STOCK.panels, SERVICE.fallback]} alt="Solar panels on a tiled rooftop" ratio="4 / 3.4" onOpen={open}>
             <div className="badge">
@@ -788,6 +762,28 @@ export default function Solar() {
       </div>
 
       {/* Vision / mission / values */}
+      <section className="section solar-benefits" aria-labelledby="solar-benefits-title">
+        <h2 id="solar-benefits-title">Why go <em>solar?</em></h2>
+        <ul className="benefits-grid">
+          <li>
+            <h3>Lower your electricity bill</h3>
+            <p>Helios helps you save on electricity by producing your own power.</p>
+          </li>
+          <li>
+            <h3>Clean energy</h3>
+            <p>Turn unused roof space into a source of clean power. Solar panels generate electricity without direct carbon emissions during operation.</p>
+          </li>
+          <li>
+            <h3>Subsidy, when available</h3>
+            <p>Eligible residential rooftop installations may qualify for a government subsidy. The amount depends on system capacity and scheme guidelines.</p>
+          </li>
+          <li>
+            <h3>Return on investment</h3>
+            <p>Electricity savings can offset installation costs. A 3–4 year payback may be possible depending on system cost, electricity tariffs and usage.</p>
+          </li>
+        </ul>
+      </section>
+
       <div className="section solar-values solar-beige">
         <Reveal className="sec-head">
           <p className="eyebrow">What drives us</p>
@@ -844,53 +840,6 @@ export default function Solar() {
           ))}
         </div>
       </div> */}
-
-      {/* Contact */}
-      <div className="section solar-contact">
-        <div className="split">
-          <Reveal>
-            <h2>
-              Ready to <em>explore solar?</em>
-            </h2>
-            <p>Plan a solar system for your home, business or community with our team.</p>
-            <div className="cta-row">
-              <Link to="/contact" className="btn">
-                Talk to our team <Icon name="arrow" />
-              </Link>
-              <a href={CONTACT.phoneHref} className="btn ghost">
-                <Icon name="phone" /> {CONTACT.phone}
-              </a>
-            </div>
-          </Reveal>
-          <Reveal delay={150}>
-            <ul className="reach">
-              <li>
-                <Icon name="phone" />
-                <span>
-                  <small>Phone</small>
-                  <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-                </span>
-              </li>
-              <li>
-                <Icon name="globe" />
-                <span>
-                  <small>Website</small>
-                  <a href={CONTACT.webHref} target="_blank" rel="noreferrer">
-                    {CONTACT.web}
-                  </a>
-                </span>
-              </li>
-              <li>
-                <Icon name="mail" />
-                <span>
-                  <small>Email</small>
-                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-                </span>
-              </li>
-            </ul>
-          </Reveal>
-        </div>
-      </div>
 
       {lb && <Lightbox items={lb.items} index={lb.index} onClose={close} onIndex={setIndex} />}
     </section>

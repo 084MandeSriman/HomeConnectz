@@ -35,9 +35,9 @@ const INTRO =
   'Granite is one of the hardest materials on earth. It is long lasting, durable, and available in an array of colors and textures. The variation in each granite slab and especially the grain and movement in the crystal structure are part of the charm of buying a natural stone.';
 
 const SPECS = [
-  { value: '10 ft x 3 ft', label: 'Slab size' },
-  { value: '18 mm', label: 'Thickness' },
-  { value: '5,000 sft', label: 'Minimum order' },
+  { value: '10 ft × 3 ft', label: 'Slab size (length × width)' },
+  { value: '18 mm', label: 'Slab thickness' },
+  { value: '5,000 sq. ft.', label: 'Minimum order quantity' },
   { value: '18%', label: 'GST extra' },
 ];
 
@@ -48,14 +48,13 @@ const STONES = [
     image: BLACK_PEARL,
     about:
       'A highly sought-after natural stone used for countertops, flooring and wall cladding. It is recognised for being durable, low-maintenance and visually striking, which makes it a popular choice for both interior and exterior applications.',
-    applications: ['Kitchen countertops', 'Bathroom vanities', 'Backsplashes', 'Fireplace surrounds', 'Flooring'],
     prices: [
-      { name: 'Duper', label: '₹105' },
-      { name: 'Super', label: '₹115' },
-      { name: 'Big Flower / Lapotra', label: '₹120' },
-      { name: 'Commercial', label: '₹125' },
-      { name: 'Fresh', label: '₹145' },
+      { name: 'Duper', label: '₹95' },
+      { name: 'Super', label: '₹105' },
+      { name: 'Commercial', label: '₹115' },
+      { name: 'Fresh', label: '₹125' },
     ],
+    priceNote: { name: 'Lapotra', label: '₹10' },
   },
   {
     id: 'steel-grey',
@@ -63,14 +62,14 @@ const STONES = [
     image: STEEL_GREY,
     about:
       'A high-quality natural stone known for its durability, elegant appearance, sleek aesthetic and versatility. It is used in both residential and commercial projects for countertops, flooring, wall cladding and outdoor installations.',
-    applications: ['Kitchen countertops', 'Bathroom vanities', 'Flooring', 'Wall cladding', 'Outdoor landscaping'],
     prices: [
-      { name: 'White Band', label: '₹70' },
-      { name: 'White Line', label: '₹75' },
-      { name: 'Black Line', label: '₹80 – 85' },
-      { name: 'Super', label: '₹90 – 95' },
-      { name: 'Commercial', label: '₹105' },
+      { name: 'White Band', label: '₹60' },
+      { name: 'White Line', label: '₹70' },
+      { name: 'Single Line / Black Line', label: '₹75–80' },
+      { name: 'Super', label: '₹85' },
+      { name: 'Commercial', label: '₹95' },
     ],
+    priceNote: { name: 'Lapotra', label: '₹10' },
   },
 ];
 
@@ -186,15 +185,6 @@ function Hero() {
       <div className="gr-hero-in">
         <h1>Granites</h1>
         <p className="gr-lede">{INTRO}</p>
-        <p className="gr-partner">Our partner <strong>Sree Shivaganga Granite</strong></p>
-        <dl className="gr-hero-specs" aria-label="Granite specifications">
-          {SPECS.map(({ label, value }) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </header>
   );
@@ -225,6 +215,11 @@ function StoneSection({ stone, onOpen }) {
               ))}
             </ul>
             <p className="gr-note">Transportation, loading and mining charges are included.</p>
+            {stone.priceNote && (
+              <p className="gr-note">
+                {stone.priceNote.name} <b>{stone.priceNote.label}</b>/sft + GST
+              </p>
+            )}
           </div>
         </Reveal>
       </div>
@@ -232,22 +227,30 @@ function StoneSection({ stone, onOpen }) {
   );
 }
 
+const APPLICATIONS = [
+  'Kitchen counters',
+  'Floor tiles',
+  'Bathroom vanities',
+  'Window sills',
+  'Back splashes',
+  'Fireplace wraps',
+  'Accent walls',
+  'Sculptures',
+  'Coffee tables',
+  'Steps and facades',
+  'Wall cladding',
+  'Outdoor landscaping',
+];
+
 function StoneApplications() {
   return (
     <section className="gr-sec gr-applications tone-white" aria-labelledby="granite-applications">
       <h2 id="granite-applications">Applications</h2>
-      <div className="gr-application-groups">
-        {STONES.map((stone) => (
-          <div key={stone.id}>
-            <h3>{stone.name}</h3>
-            <ul className="gr-application-list">
-              {stone.applications.map((application) => (
-                <li key={application}>{application}</li>
-              ))}
-            </ul>
-          </div>
+      <ul className="gr-application-list">
+        {APPLICATIONS.map((application) => (
+          <li key={application}>{application}</li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -265,8 +268,17 @@ export default function Granite() {
       <style>{CSS}</style>
       <Hero />
       <div className="gr-stones tone-sand">
+        <dl className="gr-specs" aria-label="Granite specifications">
+          {SPECS.map(({ label, value }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
         <StoneSection stone={STONES[0]} onOpen={open} />
         <StoneSection stone={STONES[1]} onOpen={open} />
+        <p className="gr-partner">Our partner <strong>Sree Shivaganga Granite</strong></p>
       </div>
       <StoneApplications />
       {lb && <Lightbox item={lb} onClose={close} />}
@@ -311,11 +323,14 @@ html,body{overflow-x:clip}
 .granite-page .gr-hero-in{width:100%;display:flex;flex-direction:column;align-items:center;padding:calc(var(--nav-top) + var(--nav-h) + 16px) 20px clamp(36px,5vw,64px);text-align:center;color:#fff;text-shadow:0 1px 6px #000d}
 .granite-page .gr-hero h1{margin-bottom:16px;color:#fff}
 .granite-page .gr-hero .gr-lede{max-width:780px;margin:0;color:#fff}
-.granite-page .gr-hero .gr-partner{margin:clamp(16px,2vw,24px) 0 0;color:#fff}
-.granite-page .gr-partner strong{display:block;font-size:var(--type-h1);font-weight:600;line-height:1.02}
-.granite-page .gr-hero-specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);width:min(780px,100%);margin:clamp(14px,2vw,22px) 0 0}
-.granite-page .gr-hero-specs>div{display:flex;flex-direction:column-reverse;justify-content:center;gap:6px;padding:clamp(12px,2vw,22px) 8px;border:1px solid #ffffff8c;border-radius:16px;background:#ffffff2e;backdrop-filter:blur(8px)}
-.granite-page .gr-hero-specs dd{margin:0}
+.granite-page .gr-partner{margin:0;padding:0 0 clamp(24px,3vw,40px);text-align:center}
+.granite-page .gr-partner strong{display:block;color:var(--ink);font-size:var(--type-h3)!important;font-weight:600!important}
+
+/* ---------- specifications ---------- */
+.granite-page .gr-specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.25vw,16px);max-width:920px;margin:0 auto;padding-top:clamp(24px,3vw,36px)}
+.granite-page .gr-specs>div{display:grid;grid-template-rows:auto 1fr;row-gap:10px;min-height:112px;padding:clamp(14px,1.8vw,24px) clamp(10px,1.25vw,16px);border:1px solid var(--line);border-radius:17px;background:#fff;text-align:center}
+.granite-page .gr-specs dt{align-self:start;color:var(--mute);font-size:.9rem!important;line-height:1.45}
+.granite-page .gr-specs dd{grid-row:1;margin:0;color:var(--ink);font-size:clamp(1rem,1.5vw,1.2rem)!important;font-weight:600!important;line-height:1.3}
 
 /* ---------- section bands ---------- */
 .granite-page .gr-sec{position:relative;isolation:isolate;padding:clamp(24px,3vw,40px) 0;scroll-margin-top:150px}
@@ -338,8 +353,6 @@ html,body{overflow-x:clip}
 .granite-page .gr-frame>button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 .granite-page .gr-applications h2{margin-bottom:20px}
-.granite-page .gr-application-groups{display:grid;gap:24px}
-.granite-page .gr-application-groups h3{margin-bottom:8px}
 .granite-page .gr-application-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px 16px;padding-inline-start:1.1em;color:var(--type-heading-color);list-style:disc}
 
 .granite-page .gr-details{padding:clamp(16px,2.5vw,32px)}
@@ -367,7 +380,7 @@ html,body{overflow-x:clip}
   .granite-page .gr-sec{scroll-margin-top:140px}
   .granite-page .gr-hero-in{padding-inline:16px}
   .granite-page .gr-hero h1{font-size:clamp(2.6rem,13vw,3.4rem)}
-  .granite-page .gr-hero-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .granite-page .gr-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){
   .granite-page *{animation:none!important;transition:none!important}

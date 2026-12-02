@@ -44,8 +44,8 @@ export const projects = [
     meta: ['Kondakal, Mokila, Hyderabad'],
     summary: 'A boutique community of 78 villas in Kondakal, Mokila. Configurations, pricing and launch dates will be shared with the interest list first.',
     details: [
-      ['Configuration', '351, 450 & 531 sq yd\nBUA 5,400–7,800 sq ft'],
-      ['Project Highlights', '13+ acres · 78 villas\nEast- and west-facing'],
+      ['Configuration', '351, 450 & 531 sq.yds.\nBUA 5,400–7,800 sq.ft.'],
+      ['Project Highlights', '13+ acres · 78 villas\nAll East & West facing villas'],
       ['Stage', 'Under approval'],
     ],
     img: '/images/the-laurels.png',
@@ -60,8 +60,8 @@ export const projects = [
     meta: ['Mansanpalle, Hyderabad'],
     summary: 'A premium 4 BHK villa community by Cadence Realty in Mansanpalle. Configurations, pricing and launch dates will be shared with the interest list first.',
     details: [
-      ['Configuration', '300 & 400 sq yd\nBUA 3,591 - 5,108 sq ft'],
-      ['Project Highlights', '45+ acres · 220+ villas\nEast- and west-facing'],
+      ['Configuration', '300 & 400 sq.yds.\nBUA 3,591–5,108 sq.ft.'],
+      ['Project Highlights', '45+ acres · 220+ villas\nAll East & West facing villas'],
       ['Stage', 'Under approval'],
     ],
     img: '/images/prana.png',
@@ -76,20 +76,20 @@ export const projects = [
     "tag": "Ongoing",
     "name": "Praneeta Singapore Town Phase-II",
     "details": [
-      ["Configuration", "4 BHK villas, G+2\nBUA 2,290–2,323 sq ft"],
+      ["Configuration", "4 BHK villas, G+2\nBUA 2,290–2,323 sq.ft."],
       ["Project Highlights", "2 acres · 35 villas"],
-      ["Layout", "150–190 sq yd\nEast- and west-facing"],
+      ["Layout", "150–190 sq.yds.\nAll East & West facing villas"],
       ["Status", "Ongoing"]
     ],
     "rera": "P02400009800",
     "meta": [
       "Shankarpally, Hyderabad",
       "35 premium 4 BHK G+2 villas",
-      "150 sq yd plans: 2,290 sq ft east / 2,323 sq ft west"
+      "150 sq.yds. plans: 2,290 sq.ft. east / 2,323 sq.ft. west"
     ],
-    "summary": "A gated community of 35 spacious four-bedroom villas set across 2 acres at Shankarpally — G+2 villas. planned around a well-equipped clubhouse of 22,000 sq.ft, infinity pool and landscaped walking trails, designed for elevated community living.",
+    "summary": "A gated community of 35 spacious four-bedroom villas set across 2 acres at Shankarpally — G+2 villas. planned around a well-equipped clubhouse of 22,000 sq.ft., infinity pool and landscaped walking trails, designed for elevated community living.",
     "price": "From ₹1.6 Cr",
-    "priceNote": "₹6,999 per sq ft",
+    "priceNote": "₹6,999 per sq.ft.",
     "img": "/images/praneeta/villa-main.jpg"
   },
   {
@@ -103,11 +103,11 @@ export const projects = [
     "meta": [
       "Kondakal, Mokila, Hyderabad",
       "G+11 floor apartments",
-      "1,900–2,750 sq ft"
+      "1,900–2,750 sq.ft."
     ],
     "details": [
-      ["Configuration", "1,900–2,750 sq ft"],
-      ["Project Highlights", "1 Acre · 88 Apartments\nEast- and west-facing"],
+      ["Configuration", "1,900–2,750 sq.ft."],
+      ["Project Highlights", "1 Acre · 88 Apartments\nAll East & West facing apartments"],
       ["Stage", "Under approval"]
     ],
     "summary": "Upcoming G+11 apartments by Praneeta Developers in Kondakal, Mokila. Configurations, pricing and launch dates will be shared with the interest list first.",
@@ -127,7 +127,7 @@ export const projects = [
     "meta": [
       "Narsingi, West Hyderabad",
       "3 BHK boutique residences",
-      "1,720–2,150 sq ft"
+      "1,720–2,150 sq.ft."
     ],
     "summary": "Low-rise boutique residences with large balconies and private sky gardens. Details are under verification; register for first access.",
     "price": "Price at launch",
@@ -147,7 +147,7 @@ export const projects = [
     "meta": [
       "Kokapet, West Hyderabad",
       "3 & 4 BHK apartments",
-      "1,650–2,400 sq ft"
+      "1,650–2,400 sq.ft."
     ],
     "summary": "High-rise residences with a sky deck, clubhouse and generous balconies. Register now for early access to launch details.",
     "price": "Price on request",
@@ -167,7 +167,7 @@ export const projects = [
     "meta": [
       "Kompally, North Hyderabad",
       "4 BHK courtyard villas",
-      "3,200–3,900 sq ft"
+      "3,200–3,900 sq.ft."
     ],
     "summary": "Gated villas built around private courtyards, with a clubhouse, wide internal roads and plenty of greenery.",
     "price": "Price on request",
@@ -186,7 +186,7 @@ export const projects = [
     "meta": [
       "Himayat Sagar Road, South Hyderabad",
       "2 & 3 BHK apartments",
-      "1,150–1,750 sq ft"
+      "1,150–1,750 sq.ft."
     ],
     "summary": "Lake-facing apartments with a landscaped podium, co-working lounge and kids’ zone. Ask us for the latest site update.",
     "price": "Price on request",
@@ -206,7 +206,7 @@ export const projects = [
     "meta": [
       "Ghatkesar, East Hyderabad",
       "Gated open plots",
-      "200–400 sq yds"
+      "200–400 sq.yds."
     ],
     "summary": "Gated plotted layout with wide roads, avenue plantation and underground utilities. Ask us for approvals and title documents.",
     "price": "Price on request",
@@ -225,7 +225,7 @@ export const projects = [
     "meta": [
       "Shamshabad, South Hyderabad",
       "3 & 4 BHK villas",
-      "1,950–2,600 sq ft"
+      "1,950–2,600 sq.ft."
     ],
     "summary": "A gated villa community near the airport corridor, with a clubhouse, tree-lined streets and private gardens.",
     "price": "Price on request",
@@ -242,18 +242,18 @@ export const projects = [
     "tag": "Ready to move",
     "name": "Srivari Meadows",
     "details": [
-      ["Configuration", "4 BHK villas, G+2\nBUA 4,254–4,800 sq ft"],
-      ["Project Highlights", "14 acres · 117 villas\n22,000 sq.ft Clubhouse"],
-      ["Layout", "300 & 350 sq yd\nEast- and west-facing"],
+      ["Configuration", "4 BHK villas, G+2\nBUA 4,254–4,800 sq.ft."],
+      ["Project Highlights", "14 acres · 117 villas\n22,000 sq.ft. Clubhouse"],
+      ["Layout", "300 & 350 sq.yds.\nAll East & West facing villas"],
       ["Status", "Ready to move in"]
     ],
     "rera": "P02400004825",
     "meta": [
       "Mokila, Hyderabad",
       "4 BHK villas, G+2",
-      "4,254–4,800 sq ft"
+      "4,254–4,800 sq.ft."
     ],
-    "summary": "A gated community of 117 spacious four-bedroom villas set across 14 acres at Mokila — G+2 homes planned around a well-equipped clubhouse of 22,000 sq.ft, infinity pool and landscaped walking trails, designed for elevated community living.",
+    "summary": "A gated community of 117 spacious four-bedroom villas set across 14 acres at Mokila — G+2 homes planned around a well-equipped clubhouse of 22,000 sq.ft., infinity pool and landscaped walking trails, designed for elevated community living.",
     "price": "₹5.75 Cr onwards",
     "priceNote": "Builder price, zero brokerage",
     "img": "/images/srivari-home-project.png"
@@ -270,7 +270,7 @@ export const projects = [
     "meta": [
       "Begumpet, Central Hyderabad",
       "3 BHK apartments",
-      "1,400–1,650 sq ft"
+      "1,400–1,650 sq.ft."
     ],
     "summary": "A gated apartment community now home to settled families. Ask us about resale and rental options.",
     "price": "Resale on request",
@@ -290,7 +290,7 @@ export const projects = [
     "meta": [
       "Tellapur, West Hyderabad",
       "Duplex villas",
-      "2,600–3,200 sq ft"
+      "2,600–3,200 sq.ft."
     ],
     "summary": "Ready-to-occupy duplex villas in a green gated community with a clubhouse, jogging track and play areas.",
     "price": "Price on request",
@@ -310,7 +310,7 @@ export const projects = [
     "meta": [
       "Sarjapur Road, East Bengaluru",
       "4 BHK garden villas",
-      "3,000–3,600 sq ft"
+      "3,000–3,600 sq.ft."
     ],
     "summary": "Gated villas with private gardens, a clubhouse and wide tree-lined streets. Register now for early access.",
     "price": "Price on request",
@@ -330,7 +330,7 @@ export const projects = [
     "meta": [
       "Whitefield, East Bengaluru",
       "2 & 3 BHK apartments",
-      "1,200–1,850 sq ft"
+      "1,200–1,850 sq.ft."
     ],
     "summary": "Modern apartments close to the IT corridor, with a podium garden, gym and co-working lounge.",
     "price": "Price on request",
@@ -350,7 +350,7 @@ export const projects = [
     "meta": [
       "Devanahalli, North Bengaluru",
       "Gated open plots",
-      "1,200–2,400 sq ft"
+      "1,200–2,400 sq.ft."
     ],
     "summary": "Approved gated plots near the airport corridor, with wide roads, avenue plantation and a park.",
     "price": "Price on request",
@@ -370,7 +370,7 @@ export const projects = [
     "meta": [
       "Hebbal, North Bengaluru",
       "3 BHK apartments",
-      "1,450–1,900 sq ft"
+      "1,450–1,900 sq.ft."
     ],
     "summary": "Ready-to-move lake-view apartments with a clubhouse, swimming pool and kids’ play area.",
     "price": "Price on request",
