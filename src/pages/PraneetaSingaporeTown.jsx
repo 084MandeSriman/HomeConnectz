@@ -485,7 +485,7 @@ function Plans({ onOpen }) {
   }));
 
   return (
-    <section className="pr-sec tone-white" id="plans">
+    <section className="pr-sec tone-beige-glass" id="plans">
       <Heading eyebrow="Floor plans" title="Four bedrooms. Three floors. Your terrace." />
       <div className="pr-plan-buttons" role="group" aria-label="Villa facing">
         {Object.entries(PLANS).map(([key, option]) => (
@@ -532,7 +532,7 @@ function Gallery({ onOpen, isLightboxOpen }) {
   }, [count, isLightboxOpen, playing, seen]);
 
   return (
-    <section ref={galleryRef} className="pr-sec tone-neutral" id="gallery" aria-label="Photo gallery">
+    <section ref={galleryRef} className="pr-sec tone-white" id="gallery" aria-label="Photo gallery">
       <h2>Gallery</h2>
       <div className="pr-gallery-window" onFocusCapture={() => setPlaying(false)}>
         {[-1, 0, 1].map((position) => {
@@ -559,7 +559,7 @@ function Gallery({ onOpen, isLightboxOpen }) {
 function Amenities({ onOpen }) {
   const pics = AMENITIES.map((x) => ({ src: IMG + x.image, alt: x.title }));
   return (
-    <section className="pr-sec tone-navy" id="amenities">
+    <section className="pr-sec tone-beige-glass" id="amenities">
       <Heading eyebrow="Amenities" title={<>Celebrate the finer side of life, <em>every day.</em></>} />
       <div className="pr-amen-grid">
         {AMENITIES.map(({ image, title, description }, i) => (
@@ -578,7 +578,7 @@ function Amenities({ onOpen }) {
 
 function Features() {
   return (
-    <section className="pr-sec tone-navy" id="features">
+    <section className="pr-sec tone-beige-glass" id="features">
       <Heading eyebrow="Project features" title={<>Thoughtful details, <em>built in.</em></>}>
         <p>Conceived and executed to offer amenities which surpass the best in the market, with your comfort in mind.</p>
       </Heading>
@@ -591,7 +591,7 @@ function Features() {
 function LayoutSection({ onOpen }) {
   const layout = { src: IMG + 'layout.png', alt: 'Aerial view of Praneeta Singapore Town with numbered villas, social infrastructure and park' };
   return (
-    <section className="pr-sec tone-beige-glass" id="layout">
+    <section className="pr-sec tone-white" id="layout">
       <div className="pr-master-grid">
         <Reveal className="pr-head pr-master-copy">
           <p className="pr-eyebrow">Master plan</p>
@@ -616,7 +616,7 @@ function LayoutSection({ onOpen }) {
 function Location() {
   const q = encodeURIComponent('Praneeta Singapur Town Phase-II, Brahmagupta Rd, Shankarpalle, Telangana 501203');
   return (
-    <section className="pr-sec tone-neutral" id="location">
+    <section className="pr-sec tone-white" id="location">
       <Heading eyebrow="Shankarpally, Hyderabad" title="Peaceful surroundings, within easy reach." />
       <div className="pr-row pr-location-grid">
         <Reveal className="pr-map">
@@ -645,9 +645,9 @@ function Location() {
 
 /* 8. Specifications */
 function Specs() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
   return (
-    <section className="pr-sec tone-navy" id="specs">
+    <section className="pr-sec tone-beige-glass" id="specs">
       <Heading eyebrow="Built to last" title="Specifications.">
         <p>The quality of materials and fittings, from the structure to the finishing touches.</p>
       </Heading>
@@ -675,7 +675,7 @@ function Specs() {
 /* 9. Contact & approvals */
 function Contact() {
   return (
-    <section className="pr-sec tone-neutral" id="contact">
+    <section className="pr-sec tone-white" id="contact">
       <div className="pr-contact-grid">
         <Reveal className="pr-contact-brands">
           <Logo collaborator={{ name: PROJECT.developer, src: PRANEETA_LOGO }} />
@@ -774,7 +774,7 @@ html,body{overflow-x:clip}
 .praneeta .tone-sand::before{background:radial-gradient(800px 380px at 6% 0%,rgba(184,160,136,.26),transparent 65%),linear-gradient(180deg,#faf6f1,#f2eadf)}
 .praneeta .tone-navy::before{background:radial-gradient(900px 480px at 88% 0%,rgba(110,160,210,.3),transparent 60%),linear-gradient(135deg,#0b3b6d 0%,#0a2848 100%)}
 .praneeta #features{gap:18px;padding-block:clamp(32px,4vw,56px)}
-.praneeta :is(#features,#specs)::before{background:var(--footer-background,linear-gradient(135deg,#0b3b6d,#0a2848))}
+.praneeta :is(#layout,#gallery,#location,#contact)::before{background:#fff}
 .praneeta #features .pr-ticks{margin-top:0}
 .praneeta #features .pr-head{max-width:980px}
 .praneeta .pr-head{max-width:760px}
@@ -968,26 +968,25 @@ html,body{overflow-x:clip}
 /* specs */
 .praneeta #specs{gap:16px;padding-block:clamp(32px,4vw,52px)}
 .praneeta #specs .pr-note{margin:0}
-.praneeta :is(#features,#specs) .pr-eyebrow{color:#e1c8aa}
-.praneeta .pr-spec-list{border:1px solid #ffffff33;border-radius:16px;background:#ffffff0a}
+.praneeta .pr-spec-list{border:1px solid var(--line);border-radius:16px;background:#fff}
 .praneeta .pr-spec{padding:0 clamp(12px,2vw,22px);transition:background .3s}
-.praneeta .pr-spec + .pr-spec{border-top:1px solid #ffffff26}
-.praneeta .pr-spec.open{background:#ffffff0d}
+.praneeta .pr-spec + .pr-spec{border-top:1px solid var(--line)}
+.praneeta .pr-spec.open{background:#f7f9fb}
 .praneeta .pr-spec:first-child{border-radius:15px 15px 0 0}
 .praneeta .pr-spec:last-child{border-radius:0 0 15px 15px}
-.praneeta .pr-spec>button{display:grid;grid-template-columns:1fr 26px;align-items:center;gap:10px;width:100%;min-height:48px;padding:7px 0;border:0;background:none;text-align:left;color:#fff}
-.praneeta .pr-spec>button:is(:hover,:focus-visible),.praneeta .pr-spec.open .t{color:#e1c8aa}
+.praneeta .pr-spec>button{display:grid;grid-template-columns:1fr 26px;align-items:center;gap:10px;width:100%;min-height:48px;padding:7px 0;border:0;background:none;text-align:left;color:var(--ink)}
+.praneeta .pr-spec>button:is(:hover,:focus-visible),.praneeta .pr-spec.open .t{color:var(--acc)}
 .praneeta .pr-spec .t{font-weight:600}
-.praneeta .pr-spec .p{position:relative;width:26px;height:26px;border:1px solid #ffffff38;border-radius:50%;color:#e1c8aa}
+.praneeta .pr-spec .p{position:relative;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;color:var(--acc)}
 .praneeta .pr-spec .p::before,.praneeta .pr-spec .p::after{content:'';position:absolute;left:7px;right:7px;top:11px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
 .praneeta .pr-spec .p::after{transform:rotate(90deg)}
 .praneeta .pr-spec.open .p::after{transform:rotate(0)}
 .praneeta .pr-spec-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
 .praneeta .pr-spec.open .pr-spec-body{grid-template-rows:1fr}
 .praneeta .pr-spec-body>dl{min-height:0;overflow:hidden;margin:0}
-.praneeta .pr-spec-body dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 16px;padding:7px 0;border-top:1px solid #ffffff26}
-.praneeta .pr-spec-body dd{margin:0;color:#f0f4fa;font-size:.9rem!important}
-.praneeta .pr-spec-body dt{color:#e1c8aa;font-size:.9rem!important;font-weight:600!important}
+.praneeta .pr-spec-body dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 16px;padding:7px 0;border-top:1px solid var(--line)}
+.praneeta .pr-spec-body dd{margin:0;color:var(--ink);font-size:.9rem!important}
+.praneeta .pr-spec-body dt{color:var(--acc);font-size:.9rem!important;font-weight:600!important}
 
 /* location */
 .praneeta .tone-neutral::before{background:#f4f3f1}
@@ -1068,7 +1067,7 @@ html,body{overflow-x:clip}
 .praneeta .pr-hl-card.dark .pr-ticks li::after{border-color:#dcebf8}
 
 /* floor plans */
-.praneeta #plans{gap:10px;padding-block:clamp(24px,3vw,36px)}.praneeta .pr-plan-showcase{display:grid;grid-template-columns:minmax(180px,.28fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.4vw,32px);padding:clamp(12px,1.8vw,22px);border:1px solid rgba(53,93,131,.6);border-radius:28px;background:#f1eee8}
+.praneeta #plans{gap:10px;padding-block:clamp(24px,3vw,36px)}.praneeta .pr-plan-showcase{display:grid;grid-template-columns:minmax(180px,.28fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.4vw,32px);padding:clamp(12px,1.8vw,22px);border:1px solid rgba(53,93,131,.6);border-radius:28px;background:#fff}
 .praneeta .pr-plan-details{display:grid;justify-items:start;gap:16px;padding:clamp(8px,1.4vw,20px)}
 .praneeta .pr-plan-details>span{padding:7px 13px;border-radius:8px;background:#d7b05e;color:#29251d;font-size:.82rem;font-weight:600}
 .praneeta .pr-plan-details h3,.praneeta .pr-plan-details p{margin:0}

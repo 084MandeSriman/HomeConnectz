@@ -148,7 +148,6 @@ em{font-style:italic}
 .btn-line{border-color:rgba(33,69,111,.3);color:var(--navy);background:transparent}
 .btn-line:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 .eyebrow{display:inline-flex;align-items:center;gap:14px;text-transform:uppercase;letter-spacing:.26em;font-size:.74rem;font-weight:700;color:var(--accent);margin-bottom:14px}
-.eyebrow span,.eyebrow::after{content:'';width:34px;height:1px;background:currentColor}
 .head h2 em{color:var(--navy)}
 main.pad-nav{padding-top:calc(var(--nav-top) + var(--nav-h) + 10px)}
 @media (max-width:900px){

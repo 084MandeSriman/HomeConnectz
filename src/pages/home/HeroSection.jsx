@@ -212,7 +212,7 @@ export default function HeroSection() {
       <div className="hx-wrap hx-main">
         {/* ---------------- Left: message ---------------- */}
         <div className="hx-copy">
-          <p className="hx-eyebrow"><span />{HEADLINE.eyebrow}</p>
+          <p className="hx-eyebrow">{HEADLINE.eyebrow}</p>
           <h1>{HEADLINE.before}<em>{HEADLINE.accent}</em></h1>
           <p className="hx-lead">{HEADLINE.text}</p>
 
@@ -361,7 +361,6 @@ const CSS = `
 .hx-copy{animation:hxrise .9s var(--hx-ease) both}
 @keyframes hxrise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .hx-eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 22px;font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--accent-light,#bdd8f1)}
-.hx-eyebrow span{width:46px;height:1px;background:currentColor}
 .hx h1{margin:0 0 22px;font-family:var(--sans);font-weight:500;color:#fff;font-size:clamp(2.5rem,4.7vw,4.5rem);line-height:1.04;letter-spacing:-.012em}
 .hx h1 em{font-style:italic;color:var(--accent-light,#bdd8f1);font-weight:500;white-space:nowrap}
 .hx-lead{margin:0 0 34px;max-width:540px;font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.7;color:rgba(255,255,255,.82)}
@@ -478,7 +477,6 @@ const CSS = `
   .hx-main{gap:32px;padding-top:calc(var(--nav-top,10px) + var(--nav-h,58px) + 28px)}
   .hx h1{font-size:clamp(2.3rem,10.5vw,3.1rem)}
   .hx-eyebrow{font-size:.68rem;letter-spacing:.22em;margin-bottom:18px}
-  .hx-eyebrow span{width:30px}
   .hx-cta .hx-btn{flex:1 1 auto;min-width:0;padding:14px 18px;font-size:.95rem;white-space:nowrap}
   .hx-featured{margin-top:30px}
   .hx-cards{flex-direction:column;height:auto;gap:10px}

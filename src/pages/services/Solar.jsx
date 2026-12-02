@@ -126,13 +126,6 @@ const GRID_BENEFITS = [
   { icon: 'coin', title: 'Save', text: 'Lower power bill, every month' },
 ];
 
-const VALUES = [
-  'Provide innovative yet practical solutions',
-  'Conduct our business with honesty and transparency',
-  'Deliver high standards in products and services',
-  'Empower customers with knowledge and reliable solutions',
-];
-
 const LEADERS = [
   {
     name: 'Madhu Babu',
@@ -181,6 +174,7 @@ const CSS = `
 .solar-page .ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .solar-page .section{display:grid;gap:24px;margin-top:clamp(24px,3vw,40px);padding:0;scroll-margin-top:120px}
 .solar-page .hero+.section{margin-top:0;padding-top:clamp(24px,3vw,40px)}
+.solar-page .section.about{padding-bottom:clamp(24px,3vw,40px)}
 .solar-page .sec-head{max-width:760px}
 .solar-page .sec-head p{font-size:1.05rem}
 
@@ -270,7 +264,7 @@ html,body{overflow-x:clip}
 .solar-page .tabs{display:flex;flex-wrap:wrap;gap:8px}
 .solar-page .tab{min-height:42px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:600;transition:background .25s,color .25s}
 .solar-page .tab:hover,.solar-page .tab[aria-selected=true]{background:var(--navy);color:#fff}
-.solar-page .panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(14px,2.8vw,32px);align-items:center;margin-top:14px;padding:clamp(12px,2vw,24px);border-radius:20px;background:#f6f3ee;animation:s-fadeup .5s var(--ease)}
+.solar-page .panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(14px,2.8vw,32px);align-items:center;margin-top:14px;padding:clamp(12px,2vw,24px);border-radius:20px;background:#fff;animation:s-fadeup .5s var(--ease)}
 .solar-page .panel>*{min-width:0}
 .solar-page .panel .frame{padding:0;border:0;background:none}
 .solar-page .panel .eyebrow{margin-bottom:6px}
@@ -281,23 +275,24 @@ html,body{overflow-x:clip}
 .solar-page .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 30px;margin-top:20px}
 .solar-page .lists h4{margin:0 0 4px;color:var(--ink);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
 .solar-page .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
-.solar-page .flow-node{padding:8px 4px;border-radius:10px;background:#fff;text-align:center}
+.solar-page .flow-node{padding:8px 4px;border-radius:10px;background:#f6f3ee;text-align:center}
 .solar-page .flow-ico{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--navy);color:#fff;font-size:1.1rem}
 .solar-page .flow-node b{display:block;color:var(--ink);font-size:.95rem}
 .solar-page .flow-node span{display:block;color:var(--mute);font-size:.8rem;line-height:1.4}
 
 
 /* partners */
-.solar-page .solar-beige{position:relative;isolation:isolate}
-.solar-page .solar-beige::before{content:'';position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;background:#f4efe7}
+.solar-page :is(.solar-beige,.solar-white){position:relative;isolation:isolate}
+.solar-page :is(.solar-beige,.solar-white)::before{content:'';position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;background:#fff}
+.solar-page .solar-beige::before{background:#f4efe7}
 .solar-page .section.solar-process{margin-top:0;padding:clamp(24px,3vw,40px) 0}
-.solar-page .section.solar-partners,.solar-page .section.solar-values{gap:16px;padding:clamp(20px,2.5vw,32px) 0}
-.solar-page .section.solar-values{margin-top:0}
-.solar-page .section.solar-benefits{position:relative;isolation:isolate;gap:clamp(18px,2.4vw,30px);margin-top:0;padding:clamp(36px,5vw,64px) 0}
-.solar-page .solar-benefits::before{content:'';position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;background:#fff}
+.solar-page .section.solar-solutions{margin-top:0;padding:clamp(24px,3vw,40px) 0}
+.solar-page .section.solar-partners{gap:16px;padding:clamp(20px,2.5vw,32px) 0}
+.solar-page .section.solar-partners{margin-top:0}
+.solar-page .section.solar-benefits{gap:clamp(18px,2.4vw,30px);margin-top:0;padding:clamp(36px,5vw,64px) 0}
 .solar-page .solar-benefits h2{margin:0}
 .solar-page .benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin:0;padding:0;list-style:none}
-.solar-page .benefits-grid li{padding:clamp(16px,2.3vw,28px);border:1px solid var(--line);border-radius:16px}
+.solar-page .benefits-grid li{padding:clamp(16px,2.3vw,28px);border:1px solid var(--line);border-radius:16px;background:#fff}
 .solar-page .benefits-grid li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:12px 36px;border-color:transparent;background:linear-gradient(115deg,var(--night),var(--ink))}
 .solar-page .benefits-grid h3{margin:0 0 8px;color:var(--ink);font-size:clamp(1.18rem,1.7vw,1.5rem)!important;font-weight:600!important}
 .solar-page .benefits-grid p{margin:0}
@@ -315,16 +310,6 @@ html,body{overflow-x:clip}
 .solar-page .partner p{margin:0}
 .solar-page .note{margin-top:4px;color:var(--ink);font-weight:500}
 
-/* values */
-.solar-page .vm{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
-.solar-page .vm-item{position:relative;padding-top:26px;border-top:2px solid var(--line)}
-.solar-page .vm-item::before{content:'';position:absolute;left:0;top:-2px;width:0;height:2px;background:var(--acc);transition:width 1.2s var(--ease) .3s}
-.solar-page .vm-item.in::before{width:100%}
-.solar-page .vm-item .num{display:block;margin-bottom:10px;font-family:var(--sans);font-size:2.6rem;line-height:1;color:var(--acc)}
-.solar-page .vm-item h3{font-size:1.4rem;color:var(--ink)}
-.solar-page .vm-item p{margin:0;font-size:1rem}
-.solar-page .vm-item .checks{margin-top:0;gap:10px;font-size:.96rem}
-
 /* leadership */
 .solar-page .leaders{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
 .solar-page .leader{display:grid;grid-template-columns:132px 1fr;gap:24px;align-items:start}
@@ -338,7 +323,7 @@ html,body{overflow-x:clip}
 @keyframes s-fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 @media(max-width:860px){
-  .solar-page .about,.solar-page .panel,.solar-page .leaders,.solar-page .vm,.solar-page .partners{grid-template-columns:1fr}
+  .solar-page .about,.solar-page .panel,.solar-page .leaders,.solar-page .partners{grid-template-columns:1fr}
   .solar-page .about .frame{height:auto;min-height:0;aspect-ratio:4/3}
   .solar-page .partner+.partner{border-left:0;border-top:1px solid var(--line)}
   .solar-page .stats{grid-template-columns:1fr 1fr}
@@ -354,7 +339,6 @@ html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .solar-page *,.solar-page *::before,.solar-page *::after{animation:none!important;transition:none!important}
   .solar-page .rv{opacity:1;transform:none}
-  .solar-page .vm-item::before{width:100%}
 }
 `;
 
@@ -698,9 +682,9 @@ export default function Solar() {
       </div>
 
       {/* Process */}
-      <div className="section solar-process solar-beige" id="solar-process">
+      <div className="section solar-process solar-white" id="solar-process">
         <Reveal className="sec-head">
-          <p className="eyebrow">How it works</p>
+          <p className="eyebrow">How we work</p>
           <h2>Our solar <em>process</em></h2>
           <p>Six clear steps take you from a site visit to a plant that generates, and keeps generating.</p>
         </Reveal>
@@ -720,7 +704,7 @@ export default function Solar() {
       </div>
 
       {/* Solutions */}
-      <div className="section solar-solutions">
+      <div className="section solar-solutions solar-beige">
         <Reveal className="sec-head">
           <h2>
             Solar solutions for <em>every need</em>
@@ -733,7 +717,7 @@ export default function Solar() {
       </div>
 
       {/* Partners */}
-      <div className="section solar-partners solar-beige">
+      <div className="section solar-partners solar-white">
         <Reveal className="sec-head">
           <p className="eyebrow">Partnership for success</p>
           <h2>
@@ -762,7 +746,7 @@ export default function Solar() {
       </div>
 
       {/* Vision / mission / values */}
-      <section className="section solar-benefits" aria-labelledby="solar-benefits-title">
+      <section className="section solar-benefits solar-beige" aria-labelledby="solar-benefits-title">
         <h2 id="solar-benefits-title">Why go <em>solar?</em></h2>
         <ul className="benefits-grid">
           <li>
@@ -783,39 +767,6 @@ export default function Solar() {
           </li>
         </ul>
       </section>
-
-      <div className="section solar-values solar-beige">
-        <Reveal className="sec-head">
-          <p className="eyebrow">What drives us</p>
-          <h2>
-            Vision, mission and <em>values</em>
-          </h2>
-        </Reveal>
-        <div className="vm">
-          <Reveal as="div" className="vm-item" delay={0}>
-            <span className="num">01</span>
-            <h3>Vision</h3>
-            <p>To drive the transition to a sustainable future with innovative solar power solutions that reduce carbon emissions, protect our planet, and benefit communities.</p>
-          </Reveal>
-          <Reveal as="div" className="vm-item" delay={150}>
-            <span className="num">02</span>
-            <h3>Mission</h3>
-            <p>To make green energy accessible to everyone, reducing our collective carbon footprint and promoting sustainable living through innovative and efficient solar power solutions.</p>
-          </Reveal>
-          <Reveal as="div" className="vm-item" delay={300}>
-            <span className="num">03</span>
-            <h3>Core values</h3>
-            <ul className="checks">
-              {VALUES.map((v) => (
-                <li key={v}>
-                  <Icon name="check" />
-                  {v}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </div>
 
       {/* Leadership */}
       {/* <div className="section">

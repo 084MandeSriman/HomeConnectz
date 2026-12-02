@@ -651,7 +651,7 @@ function Highlights({ onOpen }) {
 /* 3. Project features */
 function Features() {
   return (
-    <section className="sm-sec tone-navy" id="features">
+    <section className="sm-sec tone-beige-glass" id="features">
       <Heading eyebrow="Project features" title={<>Thoughtful details, <em>built in.</em></>}>
         <p>Conceived and executed to offer amenities which surpass the best in the market, with your comfort in mind.</p>
       </Heading>
@@ -667,7 +667,7 @@ function MasterPlan({ onOpen }) {
   const plan = { src: IMG + 'masterplan.jpg', alt: 'Srivari Meadows master plan with plot numbers and layout legend' };
 
   return (
-    <section className="sm-sec tone-beige-glass" id="masterplan">
+    <section className="sm-sec tone-white" id="masterplan">
       <div className="sm-master-grid">
         <Reveal className="sm-head sm-master-copy">
           <p className="sm-eyebrow">Master plan</p>
@@ -700,7 +700,7 @@ function Villas({ onOpen }) {
   };
 
   return (
-    <section className="sm-sec tone-white" id="villas">
+    <section className="sm-sec tone-beige-glass" id="villas">
       <Heading eyebrow="Villas & floor plans" title="Four bedrooms. Three floors. Your terrace.">
         <p>Choose a villa to see its floor plans and isometric views.</p>
       </Heading>
@@ -759,7 +759,7 @@ function Gallery({ onOpen, isLightboxOpen }) {
   }, [count, isLightboxOpen, playing, seen]);
 
   return (
-    <section ref={galleryRef} className="sm-sec tone-neutral" id="gallery" aria-label="Photo gallery">
+    <section ref={galleryRef} className="sm-sec tone-white" id="gallery" aria-label="Photo gallery">
       <h2>Gallery</h2>
       <div
         className="sm-gallery-window"
@@ -801,7 +801,7 @@ function Amenities({ onOpen }) {
   const t = AMENITY_TABS.find((x) => x.id === tab);
   const pics = t.images.map(([f, alt]) => ({ src: IMG + f, alt }));
   return (
-    <section className="sm-sec tone-navy" id="amenities">
+    <section className="sm-sec tone-beige-glass" id="amenities">
       <Heading eyebrow="Resort-style living" title="A club house that feels like a retreat.">
         <p>Amenities designed for comfort, work, play and relaxation, all within the community.</p>
       </Heading>
@@ -834,7 +834,7 @@ function Amenities({ onOpen }) {
 /* 8. Location */
 function Location({ onOpen, mapQuery }) {
   return (
-    <section className="sm-sec tone-neutral" id="location">
+    <section className="sm-sec tone-white" id="location">
       <Heading eyebrow="Mokila, Hyderabad" title="Far from the noisy city, within its easy reach.">
         <p>Enjoy peace and tranquillity amid green surroundings, with the Outer Ring Road taking you to any destination in minutes. The community abuts the 150-feet wide Hyderabad–Shankarpally road, 15 km from the upcoming Neopolis financial district.</p>
       </Heading>
@@ -869,9 +869,9 @@ function Location({ onOpen, mapQuery }) {
 
 /* 9. Specifications */
 function Specs() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
   return (
-    <section className="sm-sec tone-navy" id="specs">
+    <section className="sm-sec tone-beige-glass" id="specs">
       <Heading eyebrow="Built to last" title="Specifications.">
         <p>The quality of materials and fittings, from the structure to the finishing touches.</p>
       </Heading>
@@ -902,7 +902,7 @@ function Specs() {
 
 function Developer() {
   return (
-    <section className="sm-sec tone-neutral" id="developer">
+    <section className="sm-sec tone-white" id="developer">
       <div className="sm-row">
         <Reveal className="sm-brand-pair">
           <div>
@@ -1010,12 +1010,12 @@ html,body{overflow-x:clip}
 .srivari .sm-sec{position:relative;isolation:isolate;display:grid;gap:34px;padding:clamp(56px,7vw,96px) 0;scroll-margin-top:150px}
 .srivari .sm-sec::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1}
 .srivari .tone-white::before{background:linear-gradient(180deg,#ffffff,#fbfdff)}
+.srivari :is(#masterplan,#gallery,#location,#developer)::before{background:#fff}
 .srivari .tone-sky::before{background:radial-gradient(900px 420px at 92% 0%,rgba(174,203,230,.5),transparent 65%),linear-gradient(180deg,#f3f8fd,#e7f0f8)}
 .srivari .tone-beige-glass::before{background:var(--beige-glass-background)}
 .srivari .tone-sand::before{background:radial-gradient(800px 380px at 6% 0%,rgba(184,160,136,.26),transparent 65%),linear-gradient(180deg,#faf6f1,#f2eadf)}
 .srivari .tone-navy::before{background:radial-gradient(900px 480px at 88% 0%,rgba(110,160,210,.3),transparent 60%),linear-gradient(135deg,#0b3b6d 0%,#0a2848 100%)}
 .srivari #features{gap:18px;padding-block:clamp(32px,4vw,56px)}
-.srivari :is(#features,#specs)::before{background:var(--footer-background)}
 .srivari #features .sm-ticks{margin-top:0}
 .srivari .sm-head{max-width:760px}
 .srivari .sm-head p{font-size:1.05rem}
@@ -1139,7 +1139,7 @@ html,body{overflow-x:clip}
 .srivari .sm-plan-buttons button{padding:7px clamp(9px,1.4vw,16px);border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:.92rem;font-weight:500}
 .srivari .sm-plan-buttons button:hover{background:rgba(33,69,111,.08);color:var(--ink)}
 .srivari .sm-plan-buttons button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600}
-.srivari .sm-plan-showcase{display:grid;grid-template-columns:minmax(190px,.28fr) minmax(0,1fr);align-items:stretch;gap:clamp(14px,2.4vw,32px);width:100%;padding:clamp(12px,1.8vw,22px);border:1.5px solid rgba(53,93,131,.6);border-radius:28px;background:#f1eee8}
+.srivari .sm-plan-showcase{display:grid;grid-template-columns:minmax(190px,.28fr) minmax(0,1fr);align-items:stretch;gap:clamp(14px,2.4vw,32px);width:100%;padding:clamp(12px,1.8vw,22px);border:1.5px solid rgba(53,93,131,.6);border-radius:28px;background:#fff}
 .srivari .sm-plan-details{display:grid;align-content:center;justify-items:start;gap:clamp(12px,1.6vw,22px);min-width:0;padding:clamp(8px,1.4vw,20px)}
 .srivari .sm-plan-type{padding:7px 13px;border-radius:8px;background:#d7b05e;color:#29251d;font-size:.82rem;font-weight:600}
 .srivari .sm-plan-details h3{margin:0;color:#131820;font-size:clamp(1.45rem,2.5vw,2.2rem);line-height:1.1}
@@ -1228,26 +1228,25 @@ html,body{overflow-x:clip}
 /* specs */
 .srivari #specs{gap:16px;padding-block:clamp(32px,4vw,52px)}
 .srivari #specs .sm-note{margin:0}
-.srivari :is(#features,#specs) .sm-eyebrow{color:#e1c8aa}
-.srivari .sm-spec-list{border:1px solid #ffffff33;border-radius:16px;background:#ffffff0a}
+.srivari .sm-spec-list{border:1px solid var(--line);border-radius:16px;background:#fff}
 .srivari .sm-spec{padding:0 clamp(12px,2vw,22px);transition:background .3s}
-.srivari .sm-spec + .sm-spec{border-top:1px solid #ffffff26}
-.srivari .sm-spec.open{background:#ffffff0d}
+.srivari .sm-spec + .sm-spec{border-top:1px solid var(--line)}
+.srivari .sm-spec.open{background:#f7f9fb}
 .srivari .sm-spec:first-child{border-radius:15px 15px 0 0}
 .srivari .sm-spec:last-child{border-radius:0 0 15px 15px}
-.srivari .sm-spec>button{display:grid;grid-template-columns:1fr 26px;align-items:center;gap:10px;width:100%;min-height:48px;padding:7px 0;border:0;background:none;text-align:left;color:#fff}
-.srivari .sm-spec>button:is(:hover,:focus-visible),.srivari .sm-spec.open .t{color:#e1c8aa}
+.srivari .sm-spec>button{display:grid;grid-template-columns:1fr 26px;align-items:center;gap:10px;width:100%;min-height:48px;padding:7px 0;border:0;background:none;text-align:left;color:var(--ink)}
+.srivari .sm-spec>button:is(:hover,:focus-visible),.srivari .sm-spec.open .t{color:var(--acc)}
 .srivari .sm-spec .t{font-weight:600}
-.srivari .sm-spec .p{position:relative;width:26px;height:26px;border:1px solid #ffffff38;border-radius:50%;color:#e1c8aa}
+.srivari .sm-spec .p{position:relative;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;color:var(--acc)}
 .srivari .sm-spec .p::before,.srivari .sm-spec .p::after{content:'';position:absolute;left:7px;right:7px;top:11px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
 .srivari .sm-spec .p::after{transform:rotate(90deg)}
 .srivari .sm-spec.open .p::after{transform:rotate(0)}
 .srivari .sm-spec-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
 .srivari .sm-spec.open .sm-spec-body{grid-template-rows:1fr}
 .srivari .sm-spec-body>dl{min-height:0;overflow:hidden;margin:0}
-.srivari .sm-spec-body dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 16px;padding:7px 0;border-top:1px solid #ffffff26}
-.srivari .sm-spec-body dd{margin:0;color:#f0f4fa;font-size:.9rem!important}
-.srivari .sm-spec-body dt{color:#e1c8aa;font-size:.9rem!important;font-weight:600!important}
+.srivari .sm-spec-body dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 16px;padding:7px 0;border-top:1px solid var(--line)}
+.srivari .sm-spec-body dd{margin:0;color:var(--ink);font-size:.9rem!important}
+.srivari .sm-spec-body dt{color:var(--acc);font-size:.9rem!important;font-weight:600!important}
 
 /* location */
 .srivari .tone-neutral::before{background:#f4f3f1}

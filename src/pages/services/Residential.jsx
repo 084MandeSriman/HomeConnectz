@@ -306,9 +306,9 @@ function ServicePage({ service, data }) {
             )}
           </Head>
           <ul className="sv-why">
-            {why.items.map(([title, text], i) => (
+            {why.items.map(([title, text, icon], i) => (
               <Reveal as="li" key={title} delay={i * 120}>
-                <span className="tick" />
+                {icon ? <span className="sv-why-icon"><Ico name={icon} size={20} /></span> : <span className="tick" aria-hidden="true" />}
                 <div>
                   <h3>{title}</h3>
                   <p>{text}</p>
@@ -536,6 +536,7 @@ html,body{overflow-x:clip}
 .svc .sv-why .tick::after{content:'';position:absolute;left:10px;top:6px;width:7px;height:12px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .svc .sv-why h3{font-size:1.2rem}
 .svc .sv-why p{margin:0}
+.svc .sv-why-icon{display:grid;flex:none;place-items:center;width:36px;height:36px;border-radius:10px;background:#f4efe7;color:var(--ink)}
 .svc.residential-page #sv-why{margin-top:0;padding-top:clamp(20px,3vw,36px)}
 .svc.residential-page #sv-why .sv-row{gap:clamp(18px,3vw,44px)}
 .svc.residential-page .sv-why li{gap:14px;padding-block:clamp(12px,1.3vw,17px)}
@@ -660,10 +661,10 @@ const RESIDENTIAL_DATA = {
     title: <>Guidance built around your decision, <em>not our commission.</em></>,
     intro: 'Property decisions are personal. You work with one advisor who knows your shortlist, joins your site visits and stays with you through paperwork and possession.',
     items: [
-      ['Trusted guidance', 'We help you make confident decisions through honest communication and complete transparency.'],
-      ['Carefully curated projects', 'Every project is selected for its location, connectivity, quality, lifestyle and long-term value.'],
-      ['Customer-first experience', 'From your first enquiry to your site visit and final decision, we are with you at every step.'],
-      ['Strategic locations', 'We focus on emerging residential destinations with strong future growth.'],
+      ['Trusted guidance', 'We help you make confident decisions through honest communication and complete transparency.', 'handshake'],
+      ['Carefully curated projects', 'Every project is selected for its location, connectivity, quality, lifestyle and long-term value.', 'building'],
+      ['Customer-first experience', 'From your first enquiry to your site visit and final decision, we are with you at every step.', 'home'],
+      ['Strategic locations', 'We focus on emerging residential destinations with strong future growth.', 'map'],
     ],
   },
 };
