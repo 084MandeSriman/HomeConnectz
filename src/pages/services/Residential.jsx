@@ -183,6 +183,16 @@ function ServicePage({ service, data }) {
   const open = useCallback((items, index) => setLb({ items, index }), []);
   const close = useCallback(() => setLb(null), []);
   const setIndex = useCallback((index) => setLb((st) => (st ? { ...st, index } : st)), []);
+  const facts = (
+    <dl className="sv-facts" aria-label="Property buying support">
+      {hero.facts.map(([value, label]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd><strong>{value}</strong></dd>
+        </div>
+      ))}
+    </dl>
+  );
 
   return (
     <section className={`section container page-top svc ${service.id}-page`}>
@@ -196,22 +206,17 @@ function ServicePage({ service, data }) {
             {hero.title[0]} <em>{hero.title[1]}</em>
           </h1>
           <p className="sv-lead">{hero.lead}</p>
-          <ul className="sv-badges">
-            {hero.badges.map((b, i) => (
-              <li key={b}>
-                <Ico name={i === 0 ? 'handshake' : 'tag'} size={18} />
-                {b}
-              </li>
-            ))}
-          </ul>
-          <dl className="sv-facts" aria-label="Property buying support">
-            {hero.facts.map(([value, label]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd><strong>{value}</strong></dd>
-              </div>
-            ))}
-          </dl>
+          {hero.badges && (
+            <ul className="sv-badges">
+              {hero.badges.map((b, i) => (
+                <li key={b}>
+                  <Ico name={i === 0 ? 'handshake' : 'tag'} size={18} />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          )}
+          {!hero.factsBelowHero && facts}
           <div className="sv-actions">
             <Link className="sv-btn ghost" to="/contact">
               {hero.cta} <Arrow />
@@ -224,46 +229,51 @@ function ServicePage({ service, data }) {
       </header>
 
       {/* How we help */}
-      <section className="sv-sec" id="sv-help">
-        <Head eyebrow={help.eyebrow} title={help.title}>
-          <p>{help.intro}</p>
-        </Head>
-        <ul className="sv-help">
-          {help.items.map(([title, text, icon], i) => (
-            <Reveal as="li" key={title} delay={i * 110}>
-              <span className="ic">
-                <Ico name={icon} size={26} />
-              </span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
-
-      {/* Benefits */}
-      <section className="sv-sec" id="sv-benefits">
-        <Head eyebrow={benefits.eyebrow} title={benefits.title}>
-          <p>{benefits.intro}</p>
-        </Head>
-        <ul className="sv-benefits">
-          {benefits.items.map(([title, text, icon], i) => (
-            <Reveal as="li" key={title} delay={(i % 2) * 120}>
-              <span className="ic">
-                <Ico name={icon} size={26} />
-              </span>
-              <div>
+      {help && (
+        <section className="sv-sec" id="sv-help">
+          <Head eyebrow={help.eyebrow} title={help.title}>
+            <p>{help.intro}</p>
+          </Head>
+          <ul className="sv-help">
+            {help.items.map(([title, text, icon], i) => (
+              <Reveal as="li" key={title} delay={i * 110}>
+                <span className="ic">
+                  <Ico name={icon} size={26} />
+                </span>
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </div>
-              <em>{String(i + 1).padStart(2, '0')}</em>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Benefits */}
+      {benefits && (
+        <section className="sv-sec" id="sv-benefits">
+          <Head eyebrow={benefits.eyebrow} title={benefits.title}>
+            <p>{benefits.intro}</p>
+          </Head>
+          <ul className="sv-benefits">
+            {benefits.items.map(([title, text, icon], i) => (
+              <Reveal as="li" key={title} delay={(i % 2) * 120}>
+                <span className="ic">
+                  <Ico name={icon} size={26} />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+                <em>{String(i + 1).padStart(2, '0')}</em>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Process */}
       <section className="sv-sec" id="sv-process">
+        {hero.factsBelowHero && facts}
         <Head eyebrow={stages.eyebrow} title={stages.title}>
           <p>{stages.intro}</p>
         </Head>
@@ -283,15 +293,17 @@ function ServicePage({ service, data }) {
         <div className="sv-row top">
           <Head eyebrow={why.eyebrow} title={why.title}>
             <p>{why.intro}</p>
-            <div className="sv-focus">
-              <p className="sv-eyebrow">{focus.label}</p>
-              <div>
-                {focus.places.map((p) => (
-                  <span key={p}>{p}</span>
-                ))}
+            {focus && (
+              <div className="sv-focus">
+                <p className="sv-eyebrow">{focus.label}</p>
+                <div>
+                  {focus.places.map((p) => (
+                    <span key={p}>{p}</span>
+                  ))}
+                </div>
+                <p>{focus.text}</p>
               </div>
-              <p>{focus.text}</p>
-            </div>
+            )}
           </Head>
           <ul className="sv-why">
             {why.items.map(([title, text], i) => (
@@ -308,76 +320,82 @@ function ServicePage({ service, data }) {
       </section>
 
       {/* Explore */}
-      <section className="sv-sec" id="sv-explore">
-        <Head eyebrow={options.eyebrow} title={options.title}>
-          <p>{options.intro}</p>
-        </Head>
-        {options.items.map((o, i) => (
-          <div className={`sv-row ${i % 2 ? 'flip' : ''}`} key={o.title}>
-            <Reveal>
-              <Pic src={o.image} fallback={service.fallback} alt={o.title} ratio="4 / 3" onOpen={open} />
-            </Reveal>
-            <Reveal delay={140}>
-              <p className="sv-eyebrow">{o.eyebrow}</p>
-              <h3 className="sv-h3">{o.title}</h3>
-              <p>{o.text}</p>
-              <ul className="sv-ticks">
-                {o.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <Link className="sv-link" to={o.href || '/projects'}>
-                {o.href ? 'View project' : 'See available projects'} <Arrow />
-              </Link>
-            </Reveal>
-          </div>
-        ))}
-        <Reveal className="sv-also">
-          <span>{options.also[0]}</span>
-          {options.also[1]}
-        </Reveal>
-      </section>
+      {options && (
+        <section className="sv-sec" id="sv-explore">
+          <Head eyebrow={options.eyebrow} title={options.title}>
+            <p>{options.intro}</p>
+          </Head>
+          {options.items.map((o, i) => (
+            <div className={`sv-row ${i % 2 ? 'flip' : ''}`} key={o.title}>
+              <Reveal>
+                <Pic src={o.image} fallback={service.fallback} alt={o.title} ratio="4 / 3" onOpen={open} />
+              </Reveal>
+              <Reveal delay={140}>
+                <p className="sv-eyebrow">{o.eyebrow}</p>
+                <h3 className="sv-h3">{o.title}</h3>
+                <p>{o.text}</p>
+                <ul className="sv-ticks">
+                  {o.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <Link className="sv-link" to={o.href || '/projects'}>
+                  {o.href ? 'View project' : 'See available projects'} <Arrow />
+                </Link>
+              </Reveal>
+            </div>
+          ))}
+          <Reveal className="sv-also">
+            <span>{options.also[0]}</span>
+            {options.also[1]}
+          </Reveal>
+        </section>
+      )}
 
       {/* FAQ */}
-      <section className="sv-sec" id="sv-faq">
-        <div className="sv-row top">
-          <Reveal>
-            <p className="sv-eyebrow">Good to know</p>
-            <h2>
-              Questions, <em>answered.</em>
-            </h2>
-            <p>Not seeing your question? Our team will be happy to help.</p>
-            <Link className="sv-link" to="/contact">
-              Talk to our team <Arrow />
-            </Link>
-          </Reveal>
-          <Reveal delay={120}>
-            {faqs.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </Reveal>
-        </div>
-      </section>
+      {faqs && (
+        <section className="sv-sec" id="sv-faq">
+          <div className="sv-row top">
+            <Reveal>
+              <p className="sv-eyebrow">Good to know</p>
+              <h2>
+                Questions, <em>answered.</em>
+              </h2>
+              <p>Not seeing your question? Our team will be happy to help.</p>
+              <Link className="sv-link" to="/contact">
+                Talk to our team <Arrow />
+              </Link>
+            </Reveal>
+            <Reveal delay={120}>
+              {faqs.map(([q, a]) => (
+                <details key={q}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Closing */}
-      <section className="sv-sec sv-close">
-        <Reveal>
-          <p className="sv-eyebrow">{service.title}</p>
-          <h2>{cta.title}</h2>
-          <p>{cta.text}</p>
-          <div className="sv-actions">
-            <Link className="sv-btn" to="/contact">
-              Talk to our team <Arrow />
-            </Link>
-            <a className="sv-btn ghost" href="tel:+919866384827">
-              Call +91 98663 84827
-            </a>
-          </div>
-        </Reveal>
-      </section>
+      {cta && (
+        <section className="sv-sec sv-close">
+          <Reveal>
+            <p className="sv-eyebrow">{service.title}</p>
+            <h2>{cta.title}</h2>
+            <p>{cta.text}</p>
+            <div className="sv-actions">
+              <Link className="sv-btn" to="/contact">
+                Talk to our team <Arrow />
+              </Link>
+              <a className="sv-btn ghost" href="tel:+919866384827">
+                Call +91 98663 84827
+              </a>
+            </div>
+          </Reveal>
+        </section>
+      )}
 
       {lb && <Lightbox items={lb.items} index={lb.index} onClose={close} onIndex={setIndex} />}
     </section>
@@ -415,6 +433,7 @@ const CSS = `
 .svc h3{margin-bottom:6px;color:var(--ink)}
 .svc .sv-eyebrow{margin-bottom:10px;color:var(--acc);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .svc .sv-sec{display:grid;gap:28px;margin-top:clamp(26px,3.4vw,44px);padding:clamp(26px,3.4vw,44px) 0 0;border-top:1px solid var(--line);scroll-margin-top:120px}
+.svc.residential-page > .sv-sec{border-top:0}
 .svc .sv-head{max-width:760px}
 .svc .sv-head>p:not(.sv-eyebrow){font-size:1.05rem}
 .svc .sv-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
@@ -454,6 +473,12 @@ html,body{overflow-x:clip}
 .svc .sv-facts dt{color:#425873;--type-body:.875rem}
 .svc .sv-facts dd{margin:0}
 .svc .sv-facts dd strong{display:block;color:var(--navy);font-size:clamp(1.125rem,2.3vw,1.75rem);font-weight:600;line-height:1.2;white-space:nowrap}
+.svc.residential-page #sv-process{--stage-offset:23px;position:relative;isolation:isolate;gap:clamp(14px,1.6vw,22px);margin-top:0;padding-block:clamp(16px,2vw,26px) clamp(20px,2.5vw,34px)}
+.svc.residential-page #sv-process::before{content:'';position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;background:#f4efe7}
+.svc.residential-page #sv-process .sv-head p:last-child{margin-bottom:0}
+.svc #sv-process > .sv-facts{width:min(840px,100%);margin:0 auto;text-align:center}
+.svc #sv-process > .sv-facts > div{border-color:var(--line)}
+.svc #sv-process > .sv-facts dd strong{white-space:normal}
 
 /* how we help: four columns with light lines */
 .svc .sv-help{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -475,12 +500,12 @@ html,body{overflow-x:clip}
 .svc .sv-benefits em{color:var(--acc);font-family:var(--sans)}
 
 /* stages */
-.svc .sv-stages{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2.4vw,34px);margin:0;padding:34px 0 0;list-style:none}
+.svc .sv-stages{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2.4vw,34px);margin:0;padding:var(--stage-offset,34px) 0 0;list-style:none}
 .svc .sv-stages::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--g1),var(--acc));transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease)}
 .svc .sv-stages.in::before{transform:scaleX(1)}
 .svc .sv-stages li{position:relative;opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
 .svc .sv-stages.in li{opacity:1;transform:none}
-.svc .sv-stages li::before{content:'';position:absolute;left:0;top:-41px;width:14px;height:14px;border:2px solid var(--acc);border-radius:50%;background:#fff}
+.svc .sv-stages li::before{content:'';position:absolute;left:0;top:calc(-7px - var(--stage-offset,34px));width:14px;height:14px;border:2px solid var(--acc);border-radius:50%;background:#fff}
 .svc .sv-stages b{display:block;margin-bottom:6px;color:var(--acc);font-family:var(--sans);font-size:1.7rem;font-weight:500;line-height:1}
 .svc .sv-stages h3{font-size:1.08rem}
 .svc .sv-stages p{margin:0;font-size:.9rem;line-height:1.6}
@@ -511,6 +536,9 @@ html,body{overflow-x:clip}
 .svc .sv-why .tick::after{content:'';position:absolute;left:10px;top:6px;width:7px;height:12px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .svc .sv-why h3{font-size:1.2rem}
 .svc .sv-why p{margin:0}
+.svc.residential-page #sv-why{margin-top:0;padding-top:clamp(20px,3vw,36px)}
+.svc.residential-page #sv-why .sv-row{gap:clamp(18px,3vw,44px)}
+.svc.residential-page .sv-why li{gap:14px;padding-block:clamp(12px,1.3vw,17px)}
 .svc .sv-focus{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
 .svc .sv-focus>div{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:8px}
 .svc .sv-focus span{font-family:var(--sans);font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;color:var(--ink);background:linear-gradient(var(--acc),var(--acc)) 0 100%/100% 2px no-repeat}
@@ -606,37 +634,13 @@ const RESIDENTIAL_DATA = {
         {buyerSupport}
       </>
     ),
-    badges: ['No brokerage for buyers', 'Best-rate policy'],
     cta: 'Find my home',
+    factsBelowHero: true,
     facts: [
       ['Zero', 'Brokerage for buyers'],
       ['Verified', 'projects'],
       ['Guided', 'Site visits'],
       ['Home-Loan', 'Support'],
-    ],
-  },
-  help: {
-    eyebrow: 'How we help',
-    title: <>Support at every step, <em>before you buy.</em></>,
-    intro: 'Four things we do for every buyer, so you can choose with confidence.',
-    items: [
-      ['Pre-approved loans', 'We check your loan eligibility up front, so you shop with a clear and realistic budget.', 'bank'],
-      ['Property checks', 'Titles, approvals and ownership history are reviewed before a home reaches your shortlist.', 'search'],
-      ['Site visits', 'We arrange your visits and come along, so you see every home with an expert beside you.', 'map'],
-      ['Price negotiation', 'We negotiate directly with builders on the price and the payment plan.', 'handshake'],
-    ],
-  },
-  benefits: {
-    eyebrow: 'What you get with us',
-    title: <>Everything a home buyer needs, <em>in one place.</em></>,
-    intro: 'From the first shortlist to the day you collect your keys, we look after the details so you can focus on choosing the right home.',
-    items: [
-      ['High-potential properties', 'We look for locations and projects with strong future growth, so your home keeps its value.', 'trend'],
-      ['Legally checked homes', 'Titles, approvals and ownership history are reviewed before a project reaches your shortlist.', 'legal'],
-      ['Competitive prices', 'We negotiate directly with developers to bring you better prices than the same location usually offers.', 'tag'],
-      ['Guided site visits', 'We arrange and accompany your visits, so you see each project properly and can ask the right questions.', 'map'],
-      ['On-time handover', 'We follow up with the developer so possession reaches you when it was promised.', 'key'],
-      ['Home loan support', 'Our team compares lenders, prepares the paperwork and follows the loan through to disbursement.', 'wallet'],
     ],
   },
   stages: {
@@ -653,55 +657,14 @@ const RESIDENTIAL_DATA = {
   },
   why: {
     eyebrow: 'Why HomeConnectz',
-    title: <>Honest advice, <em>carefully chosen projects.</em></>,
-    intro: 'We work for the buyer. That means straight answers, fewer and better options, and no surprises.',
+    title: <>Guidance built around your decision, <em>not our commission.</em></>,
+    intro: 'Property decisions are personal. You work with one advisor who knows your shortlist, joins your site visits and stays with you through paperwork and possession.',
     items: [
       ['Trusted guidance', 'We help you make confident decisions through honest communication and complete transparency.'],
       ['Carefully curated projects', 'Every project is selected for its location, connectivity, quality, lifestyle and long-term value.'],
       ['Customer-first experience', 'From your first enquiry to your site visit and final decision, we are with you at every step.'],
       ['Strategic locations', 'We focus on emerging residential destinations with strong future growth.'],
     ],
-  },
-  focus: {
-    label: 'Where we focus',
-    places: ['Shankarpally', 'Mokila'],
-    text: 'Emerging residential destinations around Hyderabad’s Outer Ring Road.',
-  },
-  options: {
-    eyebrow: 'Explore the possibilities',
-    title: <>Homes <em>to explore.</em></>,
-    intro: 'Explore these verified residential projects and find the home that fits you.',
-    items: [
-      {
-        eyebrow: 'Ready to move · Mokila',
-        title: 'Srivari Meadows',
-        text: '117 luxury 4 BHK villas by Vara Prasad Constructions, with private terraces and community amenities.',
-        image: '/images/srivari-home-project.png',
-        href: '/projects/srivari-meadows',
-        points: ['117 villas across 14 acres', '4 BHK homes, ready to move', 'TG-RERA P02400004825'],
-      },
-      {
-        eyebrow: 'Upcoming · Nagulapalli',
-        title: 'Meridian Residences',
-        text: 'Upcoming G+11 apartments with a clubhouse, high-speed lifts and landscaped gardens in Nagulapalli.',
-        image: '/images/sapphire-residences.png',
-        href: '/projects/meridian-residences',
-        points: ['Luxury G+11 floor apartments', 'Clubhouse and landscaped gardens', 'Nagulapalli, Hyderabad'],
-      },
-    ],
-    also: ['Also available', 'Residential plots from verified developers. Ask our team.'],
-  },
-  faqs: [
-    ['Do I pay any brokerage?', 'No. Buyers pay 0% brokerage with HomeConnectz.'],
-    ['Do you arrange site visits?', 'Yes. We arrange site visits and accompany you to each project.'],
-    ['Can you help with a home loan?', 'Yes. Our team helps you compare lenders, prepare documents and follow the loan through to disbursement.'],
-    ['Do you check the legal papers?', 'We review titles, approvals and the sale agreement before a project is recommended. Please still confirm final documents with your own advisor.'],
-    ['Which areas do you focus on?', 'Emerging residential areas such as Shankarpally and Mokila, along with other well-connected locations around Hyderabad.'],
-    ['What does the process look like?', 'Shortlist, site visit and negotiation, legal checks, loan support, then registration and possession.'],
-  ],
-  cta: {
-    title: 'Ready to find your home?',
-    text: 'Tell us what you are looking for and our team will help you get started.',
   },
 };
 

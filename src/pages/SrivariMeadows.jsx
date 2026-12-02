@@ -14,7 +14,7 @@ const PROJECT = {
   status: 'Ready to move in',
   location: 'Mokila, Hyderabad',
   type: '4 BHK villas, G+2',
-  size: '4,254–4,800 sq ft',
+  size: '4,254–4,800 sq.ft.',
   price: '₹5.75 Cr',
   developer: 'Vara Prasad Constructions',
   rera: 'P02400004825',
@@ -79,11 +79,11 @@ const HIGHLIGHTS = [
   { to: 117, title: 'villas', text: 'In a gated community' },
   { to: 14, title: 'acres', text: 'With landscaped grounds' },
   { text0: '4 BHK', title: '+ Home theatre + Maid room', text: 'G+2 villa' },
-  { text0: '300 & 350', title: 'sq.yds', text: 'East- and West-facing villa plots, 100% Vaastu compliant' },
+  { text0: '300 & 350', title: 'sq.yds.', text: 'All East & West facing villas, 100% Vaastu compliant' },
 ];
 
 const GLANCE = [
-  ['Plot size', '300 & 350 sq.yds'],
+  ['Plot size', '300 & 350 sq.yds.'],
   ['Built-up area', PROJECT.size],
   ['Facing', 'East and West'],
   ['Vaastu', '100% compliant'],
@@ -112,9 +112,9 @@ const STORY = [
 
 /* [src, alt, category] */
 const VILLAS = [
-  { id: 'east', label: 'East villa', type: 'Villa', facing: 'East', plotSize: '300 sq yds', builtUpArea: '4,254 sq ft', road: '33 ft east road', plan: 'e1' },
-  { id: 'premium', label: 'East premium villa', type: 'Premium Villa', facing: 'East', plotSize: '350 sq yds', builtUpArea: '4,800 sq ft', road: '33 ft east road', plan: 'ep' },
-  { id: 'west', label: 'West villa', type: 'Villa', facing: 'West', plotSize: '300 sq yds', builtUpArea: '4,264 sq ft', road: '33 ft west road', plan: 'w2' },
+  { id: 'east', label: 'East villa', type: 'Villa', facing: 'East', plotSize: '300 sq.yds.', builtUpArea: '4,254 sq.ft.', road: '33 ft east road', plan: 'e1' },
+  { id: 'premium', label: 'East premium villa', type: 'Premium Villa', facing: 'East', plotSize: '350 sq.yds.', builtUpArea: '4,800 sq.ft.', road: '33 ft east road', plan: 'ep' },
+  { id: 'west', label: 'West villa', type: 'Villa', facing: 'West', plotSize: '300 sq.yds.', builtUpArea: '4,264 sq.ft.', road: '33 ft west road', plan: 'w2' },
 ];
 
 const AMENITY_TABS = [

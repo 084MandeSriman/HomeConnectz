@@ -39,12 +39,12 @@ const HIGHLIGHTS = [
   { to: 35, title: 'villas', text: 'In a gated community' },
   { to: 2, title: 'acres', text: 'With landscaped grounds' },
   { text0: '4 BHK', text: 'G+2 villa' },
-  { text0: '150–190', title: 'sq.yds', text: 'East- and West-facing villa plots, 100% Vaastu compliant' },
+  { text0: '150–190', title: 'sq.yds.', text: 'All East & West facing villas, 100% Vaastu compliant' },
 ];
 
 const GLANCE = [
-  ['Plot size', '150–190 sq yds'],
-  ['Built-up area', '2,290 - 2,323 sq ft'],
+  ['Plot size', '150–190 sq.yds.'],
+  ['Built-up area', '2,290–2,323 sq.ft.'],
   ['Facing', 'East and West'],
   ['Vaastu', '100% compliant'],
   ['TG-RERA', PROJECT.rera],
@@ -73,7 +73,7 @@ const GALLERY = [
 const PLANS = {
   east: {
     label: 'East facing',
-    total: '2,290 sq ft',
+    total: '2,290 sq.ft.',
     floors: [
       { id: 'ground', label: 'Ground floor', image: 'plan-ground.jpg', area: '953' },
       { id: 'first', label: 'First floor', image: 'plan-first.jpg', area: '903' },
@@ -82,7 +82,7 @@ const PLANS = {
   },
   west: {
     label: 'West facing',
-    total: '2,323 sq ft',
+    total: '2,323 sq.ft.',
     floors: [
       { id: 'ground', label: 'Ground floor', image: 'plan-west-ground.png', area: '898' },
       { id: 'first', label: 'First floor', image: 'plan-west-first.png', area: '860' },
@@ -362,7 +362,7 @@ function Hero() {
           </div>
           <div>
             <strong>{PROJECT.rate}</strong>
-            <span>Per sq ft</span>
+            <span>Per sq.ft.</span>
           </div>
         </div>
       </div>
@@ -439,7 +439,7 @@ function Overview() {
         <Reveal className="pr-head">
           <p className="pr-eyebrow">Project overview</p>
           <h2>Experience Premium Villa Living <em>in Shankarpally</em></h2>
-          <p>Discover 35 spacious 4 BHK villas in a gated community.<br />Choose from east- and west-facing G+2 homes.</p>
+          <p>Discover 35 spacious 4 BHK G+2 villas in a gated community.<br />All East &amp; West facing villas.</p>
         </Reveal>
         <Reveal delay={120}>
           <h3>At a glance</h3>
@@ -481,7 +481,7 @@ function Plans({ onOpen }) {
   const set = PLANS[facing];
   const items = set.floors.map((floor) => ({
     src: IMG + floor.image,
-    alt: `${set.label} ${floor.label} plan, ${floor.area} sq ft`,
+    alt: `${set.label} ${floor.label} plan, ${floor.area} sq.ft.`,
   }));
 
   return (
@@ -497,7 +497,7 @@ function Plans({ onOpen }) {
           <span>Villa</span>
           <h3>{facing === 'east' ? 'East Floor Plan' : 'West Floor Plan'}</h3>
           <dl>
-            <div><dt>Plot size</dt><dd>150 sq yds</dd></div>
+            <div><dt>Plot size</dt><dd>150 sq.yds.</dd></div>
             <div><dt>Built-up area</dt><dd>{set.total}</dd></div>
           </dl>
           <p>{set.label} villa</p>
@@ -508,7 +508,7 @@ function Plans({ onOpen }) {
               <button type="button" className="pr-plan" onClick={() => onOpen(items, index)} aria-label={`Enlarge ${items[index].alt}`}>
                 <Image key={items[index].src} src={items[index].src} alt="" />
               </button>
-              <figcaption>{floor.label} · {floor.area} sq ft</figcaption>
+              <figcaption>{floor.label} · {floor.area} sq.ft.</figcaption>
             </figure>
           ))}
         </div>
@@ -596,7 +596,7 @@ function LayoutSection({ onOpen }) {
         <Reveal className="pr-head pr-master-copy">
           <p className="pr-eyebrow">Master plan</p>
           <h2>35 villas across <em>2 acres.</em></h2>
-          <p>At <strong>Praneeta Singapur Town Phase-2</strong>, we believe a home should offer more than just living space—it should provide comfort, security, nature, and a premium lifestyle. Designed with modern architecture and world-class amenities, our gated villa community offers spacious <strong>4 BHK luxury villas</strong> in one of Hyderabad’s fastest-growing residential destinations, <strong>Shankarpally</strong>.</p>
+          <p>At <strong>Praneeta Singapore Town Phase-II</strong>, we believe a home should offer more than just living space—it should provide comfort, security, nature, and a premium lifestyle. Designed with modern architecture and world-class amenities, our gated villa community offers spacious <strong>4 BHK luxury villas</strong> in one of Hyderabad’s fastest-growing residential destinations, <strong>Shankarpally</strong>.</p>
           <Link className="btn btn-dark pr-master-cta" to="/contact">
             Book Your Viewing <Arrow />
           </Link>
