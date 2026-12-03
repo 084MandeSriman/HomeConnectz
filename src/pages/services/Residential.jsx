@@ -605,8 +605,7 @@ export const SERVICE = {
   title: 'Residential and Commercial Sales',
  
   icon: 'home',
-  image: '/images/services/cards/residential-sales-card.png',
-  heroImage: '/images/services/residential-hero.png',
+  image: '/images/services/residential-hero.png',
   summary: `${propertySummary} ${buyerSupport}`,
   fallback: '/images/services/residential.svg',
   stat: ['0%', 'brokerage for buyers'],

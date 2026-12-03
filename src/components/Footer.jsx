@@ -107,10 +107,13 @@ export default function Footer() {
       </div>
       <div className="container"><p className="disclaimer">{DISCLAIMER}</p></div>
       <div className="container footer-bottom">
-        <div className="footer-copyright">&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</div>
         <div className="footer-legal">
-          <span>Terms &amp; Conditions</span>
-          <span>Privacy Policy</span>
+          <Link to="/terms">Terms &amp; Conditions</Link>
+          <Link to="/privacy-policy">Privacy Policy</Link>
+        </div>
+        <div className="footer-copyright">&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</div>
+        <div className="footer-credit">
+          Design and Developed By <a href="https://www.arvishconsulting.com/">Arvish Consulting</a>
         </div>
       </div>
     </footer>
@@ -136,12 +139,15 @@ const CSS = `
 .footer-bottom{margin-top:40px;padding:20px 0;border-top:1px solid rgba(255,255,255,.45);font-size:12px;font-weight:400;color:rgba(255,255,255,.9);text-align:center}
 .footer-bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 24px}
 .footer-copyright{grid-column:2}
-.footer-legal{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
-.footer .footer-legal span{margin:0;font:inherit}
+.footer-legal{display:flex;flex-wrap:wrap;gap:8px 20px}
+.footer .footer-legal a,.footer .footer-credit a{margin:0;font:inherit}
+.footer .footer-credit a{display:inline;color:var(--footer-accent);text-decoration:none}
+.footer-credit{justify-self:end;text-align:right}
 @media (max-width:900px){
   .footer-bottom{grid-template-columns:1fr}
   .footer-copyright{grid-column:1}
   .footer-legal{justify-content:center}
+  .footer-credit{justify-self:center;text-align:center}
 }
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .trust>div{background:#fff;border-radius:20px;padding:26px 28px;box-shadow:var(--shadow);border-top:3px solid var(--accent)}
